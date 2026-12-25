@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как обойти ограничение раздачи интернета на Android, iPhone, ноутбуке и роутере — Meridian</title>
+<meta name="description" content="Пошагово: как выровнять TTL на Windows, macOS, Linux, Android, iPhone и роутере, и зачем вместе с этим нужен VPN.">
+<meta property="og:title" content="Как обойти ограничение раздачи интернета на Android, iPhone, ноутбуке и роутере">
+<meta property="og:description" content="Пошагово: как выровнять TTL на Windows, macOS, Linux, Android, iPhone и роутере, и зачем вместе с этим нужен VPN.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://meridianvpn.org/blog/kak-obojti-ogranichenie-razdachi/">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<link rel="canonical" href="https://meridianvpn.org/blog/kak-obojti-ogranichenie-razdachi/">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  .article-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .article-wrap h1 { font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.2; }
+  .article-lead { color: var(--text-dim); font-size: 17px; margin-bottom: 32px; }
+  .article-body h2 { font-size: 22px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+  .article-body p { margin-bottom: 16px; font-size: 16px; color: #d3d6e0; }
+  .article-body ul, .article-body ol { margin: 0 0 16px 22px; color: #d3d6e0; }
+  .article-body li { margin-bottom: 6px; }
+  .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .article-body strong { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--text-dim); }
+  .cta-box { margin-top: 48px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+  .cta-box p { margin-bottom: 14px; }
+  .ai-summary { margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: rgba(91,140,255,0.08); border: 1px solid rgba(91,140,255,0.25); }
+  .ai-summary p { margin: 0; font-size: 15px; color: #d3d6e0; }
+  .related-articles { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .related-articles h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .related-articles ul { margin: 0; padding: 0; list-style: none; }
+  .related-articles li { margin-bottom: 8px; }
+  .related-articles a { color: var(--accent); text-decoration: none; }
+  .related-articles a:hover { text-decoration: underline; }
+  .article-body h2 { scroll-margin-top: 80px; }
+  .article-body .tbl { overflow-x: auto; margin: 0 0 18px; }
+  .article-body table { width: 100%; border-collapse: collapse; font-size: 15px; color: #d3d6e0; }
+  .article-body th, .article-body td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .article-body th { color: var(--text); font-weight: 600; }
+  .article-body pre { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); overflow-x: auto; }
+  .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  .article-body p code, .article-body li code { padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,0.06); }
+  .article-body .sources { font-size: 13px; color: var(--text-dim); margin-top: 28px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как обойти ограничение раздачи интернета на Android, iPhone, ноутбуке и роутере", "description": "Пошагово: как выровнять TTL на Windows, macOS, Linux, Android, iPhone и роутере, и зачем вместе с этим нужен VPN.", "datePublished": "2026-10-10T23:00:00+03:00", "dateModified": "2026-10-10T23:00:00+03:00", "author": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "publisher": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://meridianvpn.org/blog/kak-obojti-ogranichenie-razdachi/"}, "inLanguage": "ru"}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Meridian</a> / <a href="/blog/">Блог</a> / Как обойти ограничение раздачи интернета</div>
+  <h1>Как обойти ограничение раздачи интернета</h1>
+  <p class="article-lead">Пошагово: как выровнять TTL на Windows, macOS, Linux, Android, iPhone и роутере, и зачем вместе с этим нужен VPN.</p>
+    <div class="ai-summary"><p><strong>Коротко:</strong> Чтобы оператор не замечал раздачу, устройство, которое получает интернет с телефона, должно отправлять пакеты с TTL 65: телефон уменьшит его до 64, как у своих пакетов. На Windows, macOS и Linux это одна-две команды, на Android и iPhone без root не получится, проще всего настроить роутер. TTL скрывает лишнее устройство, а VPN — содержимое трафика, поэтому нужны оба шага.</p></div>
+  <div class="article-body">
+<p>Чтобы оператор не замечал раздачу, нужно два шага: выровнять TTL до 64 и спрятать трафик в VPN. Почему именно это — в статье <a href="/blog/kak-operator-vidit-razdachu/">«Как оператор узнаёт, что вы раздаёте интернет»</a>.</p>
+<p>Правило простое: телефон уменьшает TTL на 1. Значит, устройство, которое получает интернет, должно отправлять пакеты с TTL 65 — тогда к оператору они уйдут с 64, как у самого телефона.</p>
+<h2>Windows</h2>
+<p>Откройте командную строку от имени администратора и выполните:</p>
+<pre><code>netsh int ipv4 set glob defaultcurhoplimit=65
+netsh int ipv6 set glob defaultcurhoplimit=65</code></pre>
+<p>Вернуть как было — те же команды с числом 128.</p>
+<h2>macOS</h2>
+<p>В Терминале:</p>
+<pre><code>sudo sysctl -w net.inet.ip.ttl=65
+sudo sysctl -w net.inet6.ip6.hlim=65</code></pre>
+<p>Настройка сбрасывается после перезагрузки, команды нужно повторять.</p>
+<h2>Linux</h2>
+<pre><code>sudo sysctl -w net.ipv4.ip_default_ttl=65
+sudo sysctl -w net.ipv6.conf.all.hop_limit=65</code></pre>
+<p>Чтобы сохранить насовсем, допишите эти строки без sudo и -w в /etc/sysctl.conf.</p>
+<h2>Android</h2>
+<ul><li><strong>Как точка доступа (раздаёт).</strong> Без root-прав TTL на самом телефоне не изменить — настраивайте устройства, которые к нему подключаются. С root-правами приложения вроде TTL Master ставят TTL 64 для всех исходящих пакетов сразу, и править каждое устройство уже не нужно.</li><li><strong>Как получатель.</strong> Второй Android-телефон или планшет тоже правится только с root.</li></ul>
+<h2>iPhone</h2>
+<ul><li><strong>Как точка доступа.</strong> iOS не даёт менять TTL. Настраивайте ноутбук или роутер, которые к нему подключаются.</li><li><strong>Как получатель.</strong> iPhone и iPad отправляют пакеты с TTL 64, поменять это нельзя. Выход — подключать их через роутер с настроенным TTL.</li></ul>
+<h2>Роутер</h2>
+<p>Роутер — самый удобный вариант: один раз настроили, и все устройства дома выходят в интернет с правильным TTL, включая iPhone, телевизор и приставку.</p>
+<ul><li><strong>Keenetic:</strong> в командной строке роутера выполните <code>interface &lt;имя&gt; ip adjust-ttl send 65</code> для интерфейса, через который роутер получает интернет от телефона, и сохраните настройки командой <code>system configuration save</code>. Имя интерфейса покажет команда <code>show interface</code>. Убрать настройку — <code>interface &lt;имя&gt; no ip adjust-ttl send</code>.</li><li><strong>OpenWrt:</strong> правило файрвола, которое ставит TTL 65 (и hop limit 65 для IPv6) на выходе к телефону. Если роутер подключён к USB-модему напрямую, а не через телефон, ставьте 64.</li></ul>
+<h2>Зачем ещё VPN</h2>
+<p>TTL скрывает лишнее устройство, но не скрывает, что именно идёт в сеть: обновления Windows, Steam, настольный браузер. VPN складывает весь трафик в один зашифрованный поток, и эти признаки пропадают.</p>
+<p>Важно: VPN не заменяет TTL. Зашифрованные пакеты ноутбука всё равно уходят с его TTL, поэтому нужны оба шага.</p>
+<p>Самая надёжная схема — роутер с TTL 65 и VPN-клиентом. <a href="/blog/edinyy-ustanovshchik-router-meridian/">Meridian ставится на роутеры Keenetic и OpenWrt</a> одной командой и закрывает второй шаг: шифрует трафик всего дома. TTL клиент Meridian не меняет — его настраивают отдельно, как описано выше.</p>
+<h2>Чем рискуете</h2>
+<p>Обход ограничений раздачи нарушает условия части тарифов. Оператор может снизить скорость или заблокировать раздачу на время. Права root на Android могут лишить телефон гарантии и сломать банковские приложения.</p>
+  </div>
+
+  <div class="related-articles">
+    <h3>Похожие материалы</h3>
+    <ul>
+      <li><a href="/blog/kak-operator-vidit-razdachu/">Как оператор узнаёт, что вы раздаёте интернет</a></li>
+      <li><a href="/blog/razdacha-interneta-mts/">Раздача интернета на МТС</a></li>
+      <li><a href="/blog/ttl-dpi-maskirovka-trafika/">TTL и маскировка трафика: как обойти ограничение скорости раздачи у оператора</a></li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <p><strong>Нужен не разовый обход, а стабильный доступ ко всему интернету?</strong> Получить настроенный VPN-доступ под ваше устройство можно прямо в Telegram — без ручной установки и танцев с конфигами.</p>
+    <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть бота и оформить доступ</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+<script src="/assets/utm.js" defer></script>
+</body>
+</html>

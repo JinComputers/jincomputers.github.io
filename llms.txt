@@ -1,0 +1,69 @@
+# Meridian VPN
+
+> Meridian — сервис обхода интернет-блокировок (VPN с собственным протоколом,
+> устойчивым к DPI). Клиенты для Android, iOS, роутеров (Keenetic, OpenWrt) и
+> ручная установка. Подписка от 499 ₽/мес, оплата криптовалютой, СБП и карты
+> в разработке.
+
+## Основное
+- [Главная](https://meridianvpn.org/): описание сервиса, тарифы, как работает, технологии и шифрование, решение для бизнеса/офиса
+- [Оплата](https://pay.meridianvpn.org/): самостоятельная страница оформления подписки
+- [Блог](https://meridianvpn.org/blog/): статьи о блокировках, DPI, VPN-протоколах, настройке роутеров
+
+## Блог
+- [Как оператор видит раздачу интернета с телефона: TTL и другие признаки](https://meridianvpn.org/blog/kak-operator-vidit-razdachu/)
+- [Как обойти ограничение раздачи интернета на Android, iPhone, ноутбуке и роутере](https://meridianvpn.org/blog/kak-obojti-ogranichenie-razdachi/)
+- [МТС ограничивает скорость раздачи интернета: почему и что делать](https://meridianvpn.org/blog/razdacha-interneta-mts/)
+- [Раздача интернета на Билайне: лимит на безлимите, скорость 1 Мбит/с и что делать](https://meridianvpn.org/blog/razdacha-interneta-bilajn/)
+- [Раздача интернета на МегаФоне: есть ли ограничения и почему падает скорость](https://meridianvpn.org/blog/razdacha-interneta-megafon/)
+- [Раздача интернета на Т2 (Теле2): лимиты на безлимите и что делать](https://meridianvpn.org/blog/razdacha-interneta-t2/)
+- [Почему оператор снижает скорость безлимитного интернета и что с этим делать](https://meridianvpn.org/blog/bezlimit-padaet-skorost/)
+- [Amnezia 3.0 и усложнение обфускации трафика: зачем это нужно и какие есть ограничения](https://meridianvpn.org/blog/amnezia-3-obfuskaciya/)
+- [Тест обфускации AmneziaWG: что показал реальный замер](https://meridianvpn.org/blog/amnezia-obfuscation-test/)
+- [AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов](https://meridianvpn.org/blog/amnezia-self-hosted/)
+- [Amnezia 2.0 против FPTN: сравнение двух протоколов для обхода блокировок](https://meridianvpn.org/blog/amnezia-vs-fptn/)
+- [Бесплатный обход простых блокировок: программы для Android, iOS и остальных платформ](https://meridianvpn.org/blog/besplatnyy-obhod-prostyh-blokirovok/)
+- [Почему ChatGPT недоступен из России и как это обойти через DNS](https://meridianvpn.org/blog/chatgpt-dns-proxy/)
+- [Доступ к заблокированным сервисам в поездках по СНГ и настройка роутера как VPN-клиента](https://meridianvpn.org/blog/cis-travel-router-client/)
+- [Доступ восстановлен даже под жёсткими whitelist-ограничениями: рабочая схема на практике](https://meridianvpn.org/blog/den-bez-ogranicheniy/)
+- [Блокировки добрались до DNS-обхода: почему важен именно шифрованный DNS](https://meridianvpn.org/blog/dns-blocking-zapret/)
+- [DNS и IPv6: две частые утечки трафика в обход VPN — и как Meridian их закрывает](https://meridianvpn.org/blog/dns-ipv6-utechki-zashchita/)
+- [Как проверить, что "свой" VPN от блогера действительно не хранит логи](https://meridianvpn.org/blog/doverie-vpn-blogery/)
+- [Единый установщик для Keenetic и OpenWrt: как Meridian упростил настройку роутера](https://meridianvpn.org/blog/edinyy-ustanovshchik-router-meridian/)
+- [FPTN: новый open-source протокол для обхода интернет-ограничений](https://meridianvpn.org/blog/fptn-protocol/)
+- [Домашний сервер вместо аренды: своя сеть VPN-узлов вместо чужого дата-центра](https://meridianvpn.org/blog/home-nas-vpn-nodes/)
+- [Обновление прошивки Keenetic 5.1.1: импорт конфигов WireGuard с параметрами обфускации ASC](https://meridianvpn.org/blog/keenetic-wireguard-asc/)
+- [Логи VPN-провайдера: почему отсутствие слежки — вопрос не только доброй воли](https://meridianvpn.org/blog/logi-vpn-provaydera/)
+- [Meridian в Google Play и App Store: как прошёл запуск мобильных приложений](https://meridianvpn.org/blog/meridian-android-ios-zapusk/)
+- [Почему рост мощности DPI-оборудования делает обход блокировок удобнее](https://meridianvpn.org/blog/moshnost-dpi-parodoks/)
+- [Заблокировали серверы Telegram напрямую: что теперь делать с MTProto-прокси](https://meridianvpn.org/blog/mtproto-endpoint-block/)
+- [MTProto и Fake TLS: как подобрать домен для маскировки и снизить пинг в Telegram](https://meridianvpn.org/blog/mtproto-faketls-domain/)
+- [MTProto-прокси для Telegram: как работает и в чём преимущество перед VPN](https://meridianvpn.org/blog/mtproto-proksi-kak-rabotaet/)
+- [Свой быстрый MTProto-прокси для Telegram: опыт настройки на домашнем сервере](https://meridianvpn.org/blog/mtproto-telemt-docker/)
+- [Почему МТС режет скорость раздачи интернета и как это обойти](https://meridianvpn.org/blog/mts-shape-tethering/)
+- [Почему обход DPI сложнее вычислить, чем обычный VPN-сервис](https://meridianvpn.org/blog/obhod-dpi-slozhnee-vychislit/)
+- [Обновление системы обхода интернет-ограничений: новые версии ядра, веб-панели и скриптов](https://meridianvpn.org/blog/obnovlenie-sistemy-obhoda/)
+- [Прокси вместо VPN: как восстановить доступ к Telegram по регионам](https://meridianvpn.org/blog/proksi-dlya-telegrama-po-regionam/)
+- [Ограничения интернет-доступа у операторов: проверка VPN на практике](https://meridianvpn.org/blog/proverka-vpn-na-praktike/)
+- [Резервные серверы и усиленная обфускация: как не остаться без доступа, когда блокируют инфраструктуру VPN](https://meridianvpn.org/blog/rezervnye-servera-obfuskaciya/)
+- [Готовая настройка роутера под обход блокировок: что входит в конфигурацию](https://meridianvpn.org/blog/router-gotovaya-nastroyka/)
+- [Какой роутер выбрать для обхода блокировок: обзор моделей с OpenWrt](https://meridianvpn.org/blog/router-openwrt-choice/)
+- [Как выбрать роутер для OpenWrt и обхода блокировок](https://meridianvpn.org/blog/router-openwrt-vybor/)
+- [Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов](https://meridianvpn.org/blog/spiski-domenov-dlya-routera/)
+- [Раздельное туннелирование в VPN: настроить один раз и не отключать VPN совсем](https://meridianvpn.org/blog/split-tunneling-once/)
+- [Зачем VPN-сервису собственный протокол вместо готовых решений](https://meridianvpn.org/blog/svoy-protokol-meridian/)
+- [Как устроена блокировка Telegram по IP и почему прокси теряют скорость](https://meridianvpn.org/blog/telegram-ip-blocking/)
+- [Не работают звонки в Telegram и WhatsApp: как включить прокси именно для звонков](https://meridianvpn.org/blog/telegram-proxy-calls/)
+- [Что делать, если бесплатные Telegram-прокси перестали работать](https://meridianvpn.org/blog/telegram-proxy-down/)
+- [Как обойти блокировку Telegram: рабочий способ через MTProto-прокси](https://meridianvpn.org/blog/telegram-proxy-original-draft/)
+- [TTL и маскировка трафика: как обойти ограничение скорости раздачи у оператора](https://meridianvpn.org/blog/ttl-dpi-maskirovka-trafika/)
+- [От покупки VPN до своего сервера: уровни обхода блокировок в интернете](https://meridianvpn.org/blog/urovni-obhoda-blokirovok/)
+- [Как восстановить видеозвонки ВКонтакте через собственный сервер](https://meridianvpn.org/blog/vk-zvonki-svoy-server/)
+- [VLESS уже блокируют по протоколу: зачем нужны каскадные соединения](https://meridianvpn.org/blog/vless-cascade-blocking/)
+- [Почему обычный VPN не подключается при whitelist-ограничениях](https://meridianvpn.org/blog/vpn-ne-podklyuchaetsya-whitelist/)
+- [Как распознать ненадёжный VPN-сервис: чек-лист перед покупкой](https://meridianvpn.org/blog/vpn-red-flags-checklist/)
+- [Почему бесплатный VPN может быть опаснее блокировки: на что смотреть при выборе сервера](https://meridianvpn.org/blog/vpn-server-trust/)
+- [WireGuard под видом видеозвонка: маскировка VPN-трафика через TURN-серверы](https://meridianvpn.org/blog/wireguard-turn-vk-maskirovka/)
+- [YouTube тормозит даже с VPN? Проверьте блокировщик рекламы](https://meridianvpn.org/blog/youtube-adblock-vpn/)
+- [Обход блокировок на роутере Keenetic перестал работать: как обновить настройку и не потерять скорость](https://meridianvpn.org/blog/zapret-hostlist-keenetic/)
+- [Zapret2 или VPN-туннель: какую схему обхода блокировок выбрать](https://meridianvpn.org/blog/zapret-vs-vpn-tunnel/)

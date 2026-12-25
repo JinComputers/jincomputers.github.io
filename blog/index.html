@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блог — Meridian</title>
+<meta name="description" content="Гайды и разборы по обходу блокировок, VPN-протоколам, настройке роутеров и DPI — от Meridian.">
+<meta property="og:title" content="Блог">
+<meta property="og:description" content="Гайды и разборы по обходу блокировок, VPN-протоколам, настройке роутеров и DPI — от Meridian.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meridianvpn.org/blog/">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<link rel="canonical" href="https://meridianvpn.org/blog/">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap" style="padding:64px 0 40px;text-align:left;">
+  <h1 style="font-size:38px;max-width:640px;margin:0 0 12px;">Блог Meridian</h1>
+  <p class="sub" style="margin:0;max-width:640px;text-align:left;">Гайды по обходу блокировок, разбор VPN-протоколов, настройка роутеров — на основе реального опыта, без воды.</p>
+</section>
+
+<section>
+  <div class="wrap grid3">
+      <a class="card" href="/blog/kak-operator-vidit-razdachu/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как оператор узнаёт, что вы раздаёте интернет</h3>
+        <p>Оператор видит раздачу по TTL пакетов и по содержимому трафика. Разбираем, как это работает и как скрыть.</p>
+      </a>
+      <a class="card" href="/blog/kak-obojti-ogranichenie-razdachi/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как обойти ограничение раздачи интернета</h3>
+        <p>Пошагово: как выровнять TTL на Windows, macOS, Linux, Android, iPhone и роутере, и зачем вместе с этим нужен VPN.</p>
+      </a>
+      <a class="card" href="/blog/razdacha-interneta-mts/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздача интернета на МТС</h3>
+        <p>На безлимите МТС после ~30 ГБ раздачи скорость может упасть до 256 Кбит/с. Условия, как это выглядит и что делать.</p>
+      </a>
+      <a class="card" href="/blog/razdacha-interneta-bilajn/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздача интернета на Билайне</h3>
+        <p>Лимит раздачи на безлимите Билайна, скорость 1 Мбит/с после лимита, платная опция PROдление и что ещё можно сделать.</p>
+      </a>
+      <a class="card" href="/blog/razdacha-interneta-megafon/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздача интернета на МегаФоне</h3>
+        <p>МегаФон не ограничивает раздачу официально, но на безлимите есть запрет модемов, замедление торрентов и нагрузка на сеть.</p>
+      </a>
+      <a class="card" href="/blog/razdacha-interneta-t2/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздача интернета на Т2</h3>
+        <p>Безлимитные тарифы Т2 в Москве, как оператор ограничивает раздачу и как проверить, режут ли её у вас.</p>
+      </a>
+      <a class="card" href="/blog/bezlimit-padaet-skorost/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Безлимитный тариф, а скорость падает: почему и что делать</h3>
+        <p>Пять причин, почему на безлимите падает скорость: лимит раздачи, торренты, нагрузка на вышку, замедление сервисов и белые списки.</p>
+      </a>
+      <a class="card" href="/blog/meridian-android-ios-zapusk/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Meridian в Google Play и App Store: как прошёл запуск мобильных приложений</h3>
+        <p>Мобильные клиенты Meridian вышли в Google Play и прошли ревью в App Store. Рассказываем, что изменилось в приложениях и почему оплата на iOS в России устроена иначе.</p>
+      </a>
+      <a class="card" href="/blog/edinyy-ustanovshchik-router-meridian/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Единый установщик для Keenetic и OpenWrt: как Meridian упростил настройку роутера</h3>
+        <p>Вместо отдельных инструкций под каждую прошивку — один установщик, который сам определяет систему и архитектуру роутера.</p>
+      </a>
+      <a class="card" href="/blog/dns-ipv6-utechki-zashchita/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">DNS и IPv6: две частые утечки трафика в обход VPN — и как Meridian их закрывает</h3>
+        <p>VPN может показывать "подключено", а часть трафика всё равно идёт напрямую — через DNS-запросы или через IPv6.</p>
+      </a>
+      <a class="card" href="/blog/svoy-protokol-meridian/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Зачем VPN-сервису собственный протокол вместо готовых решений</h3>
+        <p>Форки и чужие протоколы упираются в чужие лицензии и чужую скорость доработки. Рассказываем, почему Meridian перешёл на собственный гибридный протокол.</p>
+      </a>
+      <a class="card" href="/blog/besplatnyy-obhod-prostyh-blokirovok/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Бесплатный обход простых блокировок</h3>
+        <p>Для типовых блокировок сайтов и сервисов не нужен VPN — подборка бесплатных программ по платформам.</p>
+      </a>
+      <a class="card" href="/blog/urovni-obhoda-blokirovok/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">От покупки VPN до своего сервера: уровни обхода блокировок в интернете</h3>
+        <p>Разбираем, почему готовый VPN — это не финал, а лишь один из уровней решения проблемы блокировок в России.</p>
+      </a>
+      <a class="card" href="/blog/proksi-dlya-telegrama-po-regionam/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Прокси вместо VPN: как восстановить доступ к Telegram по регионам</h3>
+        <p>Почему при блокировке Telegram проще подобрать ближайший зарубежный прокси, чем гнаться за постоянно меняющимися командами обхода DPI.</p>
+      </a>
+      <a class="card" href="/blog/obhod-dpi-slozhnee-vychislit/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему обход DPI сложнее вычислить, чем обычный VPN-сервис</h3>
+        <p>Технически объясняем, за счёт чего DPI-обход выигрывает у VPN-провайдеров в устойчивости к массовой блокировке.</p>
+      </a>
+      <a class="card" href="/blog/amnezia-3-obfuskaciya/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Amnezia 3.0 и усложнение обфускации трафика: зачем это нужно и какие есть ограничения</h3>
+        <p>Разбираем, что изменилось в новой версии Amnezia и почему одна лишь более сложная маскировка трафика не решает проблему целиком.</p>
+      </a>
+      <a class="card" href="/blog/mtproto-proksi-kak-rabotaet/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">MTProto-прокси для Telegram: как работает и в чём преимущество перед VPN</h3>
+        <p>Технический разбор протокола MTProto — почему он быстрее и незаметнее для DPI, чем полноценный VPN-туннель.</p>
+      </a>
+      <a class="card" href="/blog/spiski-domenov-dlya-routera/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов</h3>
+        <p>Почему для одних заблокированных сервисов достаточно прокси, а для других нужен полноценный VPN-туннель, и как это настроить на уровне роутера.</p>
+      </a>
+      <a class="card" href="/blog/wireguard-turn-vk-maskirovka/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">WireGuard под видом видеозвонка: маскировка VPN-трафика через TURN-серверы</h3>
+        <p>Разбираем нестандартный способ спрятать VPN-туннель внутри трафика видеозвонков — так, что DPI видит обычный звонок, а не VPN-соединение.</p>
+      </a>
+      <a class="card" href="/blog/logi-vpn-provaydera/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Логи VPN-провайдера: почему отсутствие слежки — вопрос не только доброй воли</h3>
+        <p>Разбираем, почему обещание "мы не ведём логов" стоит оценивать не только на веру, но и через призму того, кто физически владеет сервером.</p>
+      </a>
+      <a class="card" href="/blog/proverka-vpn-na-praktike/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Ограничения интернет-доступа у операторов: проверка VPN на практике</h3>
+        <p>Личный опыт тестирования двух VPN-протоколов после введения региональных ограничений доступа у мобильного оператора — и что показала SMS от МТС.</p>
+      </a>
+      <a class="card" href="/blog/mtproto-endpoint-block/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Заблокировали серверы Telegram напрямую: что теперь делать с MTProto-прокси</h3>
+        <p>Разбираем, почему обход через MTProto-прокси перестал работать и когда VPN-туннель оказывается быстрее прокси-сервера.</p>
+      </a>
+      <a class="card" href="/blog/vpn-red-flags-checklist/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как распознать ненадёжный VPN-сервис: чек-лист перед покупкой</h3>
+        <p>Разбираем признаки, по которым можно заранее понять, что VPN-сервису не стоит доверять свои данные и трафик.</p>
+      </a>
+      <a class="card" href="/blog/split-tunneling-once/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Раздельное туннелирование в VPN: настроить один раз и не отключать VPN совсем</h3>
+        <p>Как раздельное туннелирование избавляет от необходимости включать и выключать VPN вручную ради российских сайтов.</p>
+      </a>
+      <a class="card" href="/blog/cis-travel-router-client/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Доступ к заблокированным сервисам в поездках по СНГ и настройка роутера как VPN-клиента</h3>
+        <p>Почему трафик из "дружественных" стран не считается заграничным и как настроить домашний роутер для постоянного обхода ограничений.</p>
+      </a>
+      <a class="card" href="/blog/telegram-proxy-calls/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Не работают звонки в Telegram и WhatsApp: как включить прокси именно для звонков</h3>
+        <p>Инструкция, как настроить в Telegram отдельный прокси для голосовых и видеозвонков, если обычные сообщения работают, а связь — нет.</p>
+      </a>
+      <a class="card" href="/blog/zapret-hostlist-keenetic/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Обход блокировок на роутере Keenetic перестал работать: как обновить настройку и не потерять скорость</h3>
+        <p>Разбираем, почему старые инструкции по обходу блокировок со временем перестают работать и как их правильно обновить.</p>
+      </a>
+      <a class="card" href="/blog/mtproto-faketls-domain/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">MTProto и Fake TLS: как подобрать домен для маскировки и снизить пинг в Telegram</h3>
+        <p>Как маскировка MTProto-трафика под конкретный сайт помогает не только обойти анализ трафика, но и снизить задержку.</p>
+      </a>
+      <a class="card" href="/blog/telegram-proxy-original-draft/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как обойти блокировку Telegram: рабочий способ через MTProto-прокси</h3>
+        <p>Черновик статьи для meridianvpn.org — переработано из авторского поста в Telegram-канале, без изменения сути технического решения. Нужно: финальная вычитка, добавление скриншотов интерфейса, внутренние ссылки на тарифы и FAQ.</p>
+      </a>
+      <a class="card" href="/blog/amnezia-self-hosted/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов</h3>
+        <p>Пошаговый разбор, как быстро поднять собственный сервер на AmneziaVPN 2.0 — без поиска образов и ручной настройки Docker.</p>
+      </a>
+      <a class="card" href="/blog/vpn-server-trust/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему бесплатный VPN может быть опаснее блокировки: на что смотреть при выборе сервера</h3>
+        <p>Разбираем, почему безопасность VPN зависит не от протокола, а от того, кому принадлежит сервер и кто смотрит логи.</p>
+      </a>
+      <a class="card" href="/blog/amnezia-vs-fptn/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Amnezia 2.0 против FPTN: сравнение двух протоколов для обхода блокировок</h3>
+        <p>Сравниваем архитектуру Amnezia 2.0 и FPTN — какой протокол выбрать в качестве основного, а какой в качестве резервного.</p>
+      </a>
+      <a class="card" href="/blog/router-openwrt-vybor/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как выбрать роутер для OpenWrt и обхода блокировок</h3>
+        <p>Разбираем, какие роутеры лучше подходят под OpenWrt и zapret2 — по опыту выбора для новой квартиры и загородного дома.</p>
+      </a>
+      <a class="card" href="/blog/router-gotovaya-nastroyka/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Готовая настройка роутера под обход блокировок: что входит в конфигурацию</h3>
+        <p>Разбираем, из чего складывается полноценная настройка роутера на OpenWrt для стабильного доступа в обход блокировок.</p>
+      </a>
+      <a class="card" href="/blog/zapret-vs-vpn-tunnel/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Zapret2 или VPN-туннель: какую схему обхода блокировок выбрать</h3>
+        <p>Сравниваем две рабочие схемы настройки роутера — обычный обход DPI и связку с VPN-туннелем для сложных случаев.</p>
+      </a>
+      <a class="card" href="/blog/mts-shape-tethering/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему МТС режет скорость раздачи интернета и как это обойти</h3>
+        <p>Разбираем, почему после безлимитных тарифов операторы стали ограничивать именно скорость раздачи интернета с телефона.</p>
+      </a>
+      <a class="card" href="/blog/ttl-dpi-maskirovka-trafika/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">TTL и маскировка трафика: как обойти ограничение скорости раздачи у оператора</h3>
+        <p>Разбираем техническую сторону обхода шейпинга скорости раздачи интернета: TTL, DPI и маскировка сигнатур трафика.</p>
+      </a>
+      <a class="card" href="/blog/chatgpt-dns-proxy/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему ChatGPT недоступен из России и как это обойти через DNS</h3>
+        <p>Нейросеть блокирует доступ по IP-адресу — рассказываем, почему обычная смена DNS иногда решает проблему, а иногда нет.</p>
+      </a>
+      <a class="card" href="/blog/dns-blocking-zapret/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Блокировки добрались до DNS-обхода: почему важен именно шифрованный DNS</h3>
+        <p>Разбираем случай блокировки популярного DNS-сервиса и почему для устойчивого обхода ограничений нужен зашифрованный, а не обычный DNS.</p>
+      </a>
+      <a class="card" href="/blog/youtube-adblock-vpn/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">YouTube тормозит даже с VPN? Проверьте блокировщик рекламы</h3>
+        <p>Не всегда проблемы с YouTube связаны с обходом блокировок — иногда виноват встроенный или установленный блокировщик рекламы.</p>
+      </a>
+      <a class="card" href="/blog/mtproto-telemt-docker/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Свой быстрый MTProto-прокси для Telegram: опыт настройки на домашнем сервере</h3>
+        <p>Готовые бесплатные MTProto-прокси часто медленные и с рекламой — рассказываем, как поднять собственный узел на домашнем сервере.</p>
+      </a>
+      <a class="card" href="/blog/doverie-vpn-blogery/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как проверить, что "свой" VPN от блогера действительно не хранит логи</h3>
+        <p>Обещание "логи не пишутся" ничего не стоит без технического подтверждения — разбираем, что должен показать любой прозрачный VPN-сервис.</p>
+      </a>
+      <a class="card" href="/blog/vless-cascade-blocking/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">VLESS уже блокируют по протоколу: зачем нужны каскадные соединения</h3>
+        <p>Разбираем, почему одиночного VLESS-сервера сегодня может быть недостаточно для стабильного доступа, и как помогает каскадная схема из нескольких серверов.</p>
+      </a>
+      <a class="card" href="/blog/fptn-protocol/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">FPTN: новый open-source протокол для обхода интернет-ограничений</h3>
+        <p>Разбираем FPTN — свежий открытый протокол обфускации трафика, который можно развернуть на своём сервере и полностью контролировать настройки.</p>
+      </a>
+      <a class="card" href="/blog/amnezia-obfuscation-test/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Тест обфускации AmneziaWG: что показал реальный замер</h3>
+        <p>Сравниваем режимы обфускации на практике — и почему даже средний уровень маскировки трафика может оказаться неплохим запасным вариантом.</p>
+      </a>
+      <a class="card" href="/blog/telegram-proxy-down/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Что делать, если бесплатные Telegram-прокси перестали работать</h3>
+        <p>Разбираем, почему публичные MTProto-прокси периодически отключаются массово, и какие есть рабочие альтернативы.</p>
+      </a>
+      <a class="card" href="/blog/home-nas-vpn-nodes/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Домашний сервер вместо аренды: своя сеть VPN-узлов вместо чужого дата-центра</h3>
+        <p>Почему для по-настоящему надёжного доступа в обход блокировок некоторые предпочитают физический сервер дома, а не арендованный за рубежом.</p>
+      </a>
+      <a class="card" href="/blog/telegram-ip-blocking/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как устроена блокировка Telegram по IP и почему прокси теряют скорость</h3>
+        <p>Разбираем техническую механику полной блокировки Telegram: почему маскировка под HTTPS не всегда спасает и как проверить настоящее расположение сервера.</p>
+      </a>
+      <a class="card" href="/blog/router-openwrt-choice/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Какой роутер выбрать для обхода блокировок: обзор моделей с OpenWrt</h3>
+        <p>Сравниваем актуальные роутеры с поддержкой OpenWrt и современных механизмов обхода — от домашнего Wi-Fi 7 до мобильного варианта для поездок.</p>
+      </a>
+      <a class="card" href="/blog/rezervnye-servera-obfuskaciya/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Резервные серверы и усиленная обфускация: как не остаться без доступа, когда блокируют инфраструктуру VPN</h3>
+        <p>Что делать, если провайдер физически отключает серверы VPN-сервисов — рабочая схема с резервными узлами и разными уровнями обфускации.</p>
+      </a>
+      <a class="card" href="/blog/vpn-ne-podklyuchaetsya-whitelist/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему обычный VPN не подключается при whitelist-ограничениях</h3>
+        <p>Короткое наблюдение из практики: обычные VPN не проходят при жёстких интернет-ограничениях, а маскировка трафика — следующий шаг после того, как соединение вообще стало возможным.</p>
+      </a>
+      <a class="card" href="/blog/den-bez-ogranicheniy/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Доступ восстановлен даже под жёсткими whitelist-ограничениями: рабочая схема на практике</h3>
+        <p>Как обычные анти-DPI решения справляются с типовыми блокировками, а более серьёзная схема — с жёсткими whitelist-ограничениями интернета.</p>
+      </a>
+      <a class="card" href="/blog/moshnost-dpi-parodoks/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Почему рост мощности DPI-оборудования делает обход блокировок удобнее</h3>
+        <p>Парадокс на практике: чем сильнее провайдер выкручивает DPI-оборудование на максимум, тем менее устойчивой становится сама блокировка.</p>
+      </a>
+      <a class="card" href="/blog/vk-zvonki-svoy-server/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Как восстановить видеозвонки ВКонтакте через собственный сервер</h3>
+        <p>Рабочая схема для звонков ВКонтакте на своём сервере: автоматическое развёртывание, распределение нагрузки по нескольким хешам и скорость до 20 Мбит/с.</p>
+      </a>
+      <a class="card" href="/blog/keenetic-wireguard-asc/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Обновление прошивки Keenetic 5.1.1: импорт конфигов WireGuard с параметрами обфускации ASC</h3>
+        <p>В новой прошивке роутеров Keenetic улучшили импорт WireGuard-конфигов с поддержкой дополнительных ASC-параметров — это напрямую касается обфускации VPN.</p>
+      </a>
+      <a class="card" href="/blog/obnovlenie-sistemy-obhoda/" style="display:block;text-decoration:none;">
+        <h3 style="color:#e8eaf0;">Обновление системы обхода интернет-ограничений: новые версии ядра, веб-панели и скриптов</h3>
+        <p>Вышло крупное обновление связки для роутеров: ядро 1.3, веб-панель 2.0 и модуль скриптов 1.0 — с исправлением ключевых проблем стабильности.</p>
+      </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a40a35954fcb0cb1',t:'MTc5MDM0MTIwMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"c4ad11b00f2f4edba20fe739954f377b","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/assets/utm.js" defer></script>
+</body>
+</html>

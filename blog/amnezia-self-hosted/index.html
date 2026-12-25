@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов — Meridian</title>
+<meta name="description" content="Пошаговый разбор, как быстро поднять собственный сервер на AmneziaVPN 2.0 — без поиска образов и ручной настройки Docker.">
+<meta property="og:title" content="AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов">
+<meta property="og:description" content="Пошаговый разбор, как быстро поднять собственный сервер на AmneziaVPN 2.0 — без поиска образов и ручной настройки Docker.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://meridianvpn.org/blog/amnezia-self-hosted/">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<link rel="canonical" href="https://meridianvpn.org/blog/amnezia-self-hosted/">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  .article-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .article-wrap h1 { font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.2; }
+  .article-lead { color: var(--text-dim); font-size: 17px; margin-bottom: 32px; }
+  .article-body h2 { font-size: 22px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+  .article-body p { margin-bottom: 16px; font-size: 16px; color: #d3d6e0; }
+  .article-body ul, .article-body ol { margin: 0 0 16px 22px; color: #d3d6e0; }
+  .article-body li { margin-bottom: 6px; }
+  .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .article-body strong { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--text-dim); }
+  .cta-box { margin-top: 48px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+  .cta-box p { margin-bottom: 14px; }
+  .ai-summary { margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: rgba(91,140,255,0.08); border: 1px solid rgba(91,140,255,0.25); }
+  .ai-summary p { margin: 0; font-size: 15px; color: #d3d6e0; }
+  .related-articles { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .related-articles h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .related-articles ul { margin: 0; padding: 0; list-style: none; }
+  .related-articles li { margin-bottom: 8px; }
+  .related-articles a { color: var(--accent); text-decoration: none; }
+  .related-articles a:hover { text-decoration: underline; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов", "description": "Пошаговый разбор, как быстро поднять собственный сервер на AmneziaVPN 2.0 — без поиска образов и ручной настройки Docker.", "datePublished": "2026-08-25T21:29:00+03:00", "dateModified": "2026-09-07T12:00:00+03:00", "author": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "publisher": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://meridianvpn.org/blog/amnezia-self-hosted/"}, "inLanguage": "ru"}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Meridian</a> / <a href="/blog/">Блог</a> / AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов</div>
+  <h1>AmneziaVPN 2.0: как развернуть собственный VPN-сервер без Docker и образов</h1>
+  <p class="article-lead">Пошаговый разбор, как быстро поднять собственный сервер на AmneziaVPN 2.0 — без поиска образов и ручной настройки Docker.</p>
+    <div class="ai-summary"><p><strong>Коротко:</strong> В AmneziaVPN 2.0 разворачивание собственного сервера свели к нескольким нажатиям в приложении — Docker и ручная настройка окружения больше не нужны. Понадобится только арендованный VPS: остальное приложение делает само после выбора режима Self-hosted VPN.</p></div>
+  <div class="article-body">
+    <p>Раньше самостоятельная установка Amnezia на свой сервер требовала возни с Docker-образами и ручной настройкой окружения — не самая дружелюбная задача для человека без опыта в администрировании. В версии 2.0 разработчики убрали этот барьер: процесс свели буквально к нескольким нажатиям, и теперь развернуть собственный сервер может любой пользователь, у кого есть арендованный VPS.</p>
+<h2>Как выглядит установка</h2>
+<p>Приложение AmneziaVPN ставится на компьютер или телефон как обычно. Сразу после приветственного экрана нужно выбрать пункт <strong>Self-hosted VPN</strong> — это и есть режим подключения к собственному серверу, а не к готовым узлам провайдера. Дальше приложение просит ввести данные для входа на ваш сервер (IP-адрес, пользователя, пароль или SSH-ключ) — и на этом ручная часть заканчивается. Всё остальное программа делает сама: устанавливает нужные компоненты, поднимает последнюю версию протокола и сразу создаёт первого пользователя, готового к подключению. Не нужно искать подходящий Docker-образ, вручную прописывать конфигурацию протокола или разбираться, какие порты открывать — приложение берёт эту работу на себя.</p>
+<h2>Зачем поднимать сервер самостоятельно</h2>
+<p>Плюс собственного сервера в том, что вы полностью контролируете, кто и как его использует, а трафик не проходит через чужую инфраструктуру, за которой вы не можете проследить. Это принципиально отличается от подключения к общим бесплатным узлам: там неизвестно, кто администрирует сервер и что происходит с проходящим через него трафиком.</p>
+<p>При этом Amnezia не обязывает поднимать сервер самому — в приложении есть встроенный список платных и бесплатных серверов от самого проекта, если разворачивать свою инфраструктуру пока не хочется или нет подходящего VPS. Это удобно как промежуточный вариант: можно начать с готового узла, а затем при необходимости перейти на собственный сервер, не меняя ни протокол, ни привычный интерфейс приложения.</p>
+<h2>Что в итоге получает пользователь</h2>
+<p>В сухом остатке: самостоятельная настройка Amnezia 2.0 сегодня занимает по времени сопоставимо с обычной установкой приложения, а не с администрированием отдельного сервиса. Это меняет расклад для тех, кто раньше откладывал переход на собственный сервер именно из-за сложности первоначальной настройки — технический порог входа снят почти полностью, при этом пользователь получает актуальную версию протокола и полный контроль над своим VPN-узлом.</p>
+<p>Если разбираться в самостоятельной настройке сервера пока не хочется, а быстрый и предсказуемый доступ нужен уже сейчас, готовое решение с такой же логикой работы можно получить в Telegram-боте @jincomputers_bot — без необходимости арендовать VPS и следить за сервером самостоятельно.</p>
+  </div>
+
+  <div class="related-articles">
+    <h3>Похожие материалы</h3>
+    <ul>
+      <li><a href="/blog/amnezia-obfuscation-test/">Тест обфускации AmneziaWG: что показал реальный замер</a></li>
+      <li><a href="/blog/home-nas-vpn-nodes/">Домашний сервер вместо аренды: своя сеть VPN-узлов вместо чужого дата-центра</a></li>
+      <li><a href="/blog/amnezia-vs-fptn/">Amnezia 2.0 против FPTN: сравнение двух протоколов для обхода блокировок</a></li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <p><strong>Нужен не разовый обход, а стабильный доступ ко всему интернету?</strong> Получить настроенный VPN-доступ под ваше устройство можно прямо в Telegram — без ручной установки и танцев с конфигами.</p>
+    <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть бота и оформить доступ</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"c4ad11b00f2f4edba20fe739954f377b","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a40a35988e632c40',t:'MTc5MDM0MTIwMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="/assets/utm.js" defer></script>
+</body>
+</html>

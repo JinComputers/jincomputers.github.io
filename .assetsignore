@@ -1,0 +1,8 @@
+.git
+.git/**
+pay
+pay/**
+deploy-site.sh
+index.html.pered-*
+._*
+**/.DS_Store
