@@ -766,20 +766,17 @@
     кнопка.href = ос === 'windows' ? 'https://github.com/JinComputers/meridian-windows/releases' : 'https://github.com/JinComputers/meridian-macos/releases';
 
     try {
-      fetch('https://api.github.com/repos/' + (ос === 'windows' ? 'JinComputers/meridian-windows' : 'JinComputers/meridian-macos') + '/releases/latest')
+      fetch('/assets/releases.json', { credentials: 'omit' })
         .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(релиз){
-          var подстрока = ос === 'windows' ? '-windows-' : '-darwin-';
-          var файл = (релиз.assets || []).filter(function(a){
-            return a.name.indexOf(подстрока) !== -1 && !/\.json$/i.test(a.name);
-          })[0];
-          if (файл && файл.browser_download_url) {
-            кнопка.href = файл.browser_download_url;
-            if (ссылкаСписка) ссылкаСписка.href = файл.browser_download_url;
+        .then(function(m){
+          var info = m && m[ос];
+          if (info && info.url) {
+            кнопка.href = info.url;
+            if (ссылкаСписка) ссылкаСписка.href = info.url;
           }
         })
-        .catch(function(){ /* ссылка остаётся на страницу релиза — это законное состояние */ });
-    } catch (e) { /* fetch недоступен — ссылка остаётся на страницу релиза */ }
+        .catch(function(){ /* ссылка остаётся на страницу релиза */ });
+    } catch (e) {}
   })();
 
   (function(){
@@ -857,81 +854,39 @@
   })();
 </script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"c4ad11b00f2f4edba20fe739954f377b","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a40a35915867de0d',t:'MTc5MDM0MTE5OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="/assets/utm.js" defer></script>
+<script src="/assets/utm.js" defer></script>
 <script>
-/* Прямое скачивание последнего релиза (18.10.2026, владелец: «ссылки на сайте и зеркале должны вести не на гитхаб, а сразу на скачивание последнего релиза на устройство»).
-   Все ссылки на релизы Windows / macOS / Android заменяются на файл последнего релиза; без JS и при ошибке API остаётся страница релизов. */
+/* Прямое скачивание последнего релиза через статический /assets/releases.json (без CGNAT 403 на api.github.com). */
 (function () {
-  var РЕПО = [
-    { репо: 'meridian-windows', подходит: /windows-amd64\.exe$/i },
-    { репо: 'meridian-macos',   подходит: /darwin-arm64\.dmg$/i, запасной: /\.dmg$/i },
-    { репо: 'meridian-android', подходит: /\.apk$/i }
-  ];
-  function подставить(репо, url) {
-    var as = document.querySelectorAll('a[href^="https://github.com/JinComputers/' + репо + '/releases"]');
-    for (var i = 0; i < as.length; i++) { as[i].href = url; as[i].setAttribute('rel', 'noopener'); as[i].removeAttribute('target'); }
-  }
-  function выбрать(активы, р) {
-    var ф = null, зап = null;
-    for (var i = 0; i < активы.length; i++) {
-      var n = активы[i].name || '';
-      if (р.подходит.test(n)) { ф = активы[i]; break; }
-      if (!зап && р.запасной && р.запасной.test(n)) { зап = активы[i]; }
-    }
-    return ф || зап;
-  }
-  РЕПО.forEach(function (р) {
-    var ключ = 'dl-latest:' + р.репо, кэш = null;
-    try { кэш = JSON.parse(sessionStorage.getItem(ключ) || 'null'); } catch (e) { кэш = null; }
-    if (кэш && кэш.u && Date.now() - кэш.t < 3600000) { подставить(р.репо, кэш.u); return; }
-    try {
-      fetch('https://api.github.com/repos/JinComputers/' + р.репо + '/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' } })
-        .then(function (r) { if (!r.ok) { throw new Error('http ' + r.status); } return r.json(); })
-        .then(function (j) {
-          var ф = выбрать(j.assets || [], р);
-          if (ф && ф.browser_download_url) {
-            подставить(р.репо, ф.browser_download_url);
-            try { sessionStorage.setItem(ключ, JSON.stringify({ u: ф.browser_download_url, t: Date.now() })); } catch (e) {}
-          }
-        })
-        .catch(function () {});
-    } catch (e) {}
-  });
+  fetch('/assets/releases.json', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (m) {
+      var map = [
+        { repo: 'meridian-windows', info: m.windows },
+        { repo: 'meridian-macos',   info: m.macos },
+        { repo: 'meridian-android', info: m.android }
+      ];
+      map.forEach(function (item) {
+        if (!item.info || !item.info.url) return;
+        var as = document.querySelectorAll('a[href^="https://github.com/JinComputers/' + item.repo + '/releases"]');
+        for (var i = 0; i < as.length; i++) {
+          as[i].href = item.info.url;
+          as[i].setAttribute('rel', 'noopener');
+          as[i].removeAttribute('target');
+        }
+      });
+    })
+    .catch(function () {});
 })();
 </script>
 
 <script>(function(){var h=document.querySelector("header");if(!h)return;function update(){document.documentElement.style.setProperty("--site-header-height",h.offsetHeight+"px")}update();if(window.ResizeObserver)new ResizeObserver(update).observe(h);else window.addEventListener("resize",update)})();</script>
 <script>(function(){
   var link=document.getElementById('linux-download');
-  if(!link || !window.fetch || !window.AbortController) return;
-  link.addEventListener('click',function(e){
-    if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    var fallback=link.href, controller=new AbortController();
-    var timer=setTimeout(function(){controller.abort()},5000);
-    fetch('https://api.github.com/repos/JinComputers/meridian-linux/releases?per_page=100',
-      {signal:controller.signal,credentials:'omit',headers:{Accept:'application/vnd.github+json'}})
-      .then(function(r){if(!r.ok)throw Error('release');return r.json()})
-      .then(function(releases){
-        if(!Array.isArray(releases))throw Error('release');
-        releases=releases.filter(function(r){return !r.draft && r.published_at && Array.isArray(r.assets)})
-          .sort(function(a,b){return Date.parse(b.published_at)-Date.parse(a.published_at)});
-        for(var i=0;i<releases.length;i++){
-          var r=releases[i];
-          if(!/^[A-Za-z0-9._-]+$/.test(r.tag_name))continue;
-          for(var j=0;j<r.assets.length;j++){
-            var a=r.assets[j];
-            if(!/^meridian-vpn_[A-Za-z0-9.+_~-]+_amd64\.deb$/.test(a.name))continue;
-            var expected='https://github.com/JinComputers/meridian-linux/releases/download/'+r.tag_name+'/'+a.name;
-            if(a.browser_download_url===expected && a.state==='uploaded')return expected;
-          }
-        }
-        throw Error('package');
-      }).then(function(url){window.location.assign(url)})
-      .catch(function(){window.location.assign(fallback)})
-      .finally(function(){clearTimeout(timer)});
-  });
+  if(!link) return;
+  fetch('/assets/releases.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){
+    if(m && m.linux && m.linux.url) link.href=m.linux.url;
+  }).catch(function(){});
 })();</script>
 </body>
 </html>
