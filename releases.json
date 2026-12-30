@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T08:38:00Z",
+  "generated_at": "2026-12-30T11:14:00Z",
   "windows": {
     "url": "https://cdn.jincomputers.win/v1/update/windows/meridian-v0.5.155-windows-amd64.exe",
     "version": "0.5.155"
   },
   "macos": {
-    "url": "https://cdn.jincomputers.win/v1/update/macos/meridian-v0.5.115-darwin-arm64.dmg",
-    "version": "0.5.115"
+    "url": "https://cdn.jincomputers.win/v1/update/macos/meridian-v0.5.116-darwin-arm64.dmg",
+    "version": "0.5.116"
   },
   "android": {
     "url": "https://cdn.jincomputers.win/v1/update/android/meridian_1.0.155.apk",
