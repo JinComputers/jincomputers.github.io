@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T08:25:00Z",
+  "generated_at": "2026-12-30T08:38:00Z",
   "windows": {
-    "url": "https://cdn.jincomputers.win/v1/update/windows/meridian-v0.5.154-windows-amd64.exe",
-    "version": "0.5.154"
+    "url": "https://cdn.jincomputers.win/v1/update/windows/meridian-v0.5.155-windows-amd64.exe",
+    "version": "0.5.155"
   },
   "macos": {
     "url": "https://cdn.jincomputers.win/v1/update/macos/meridian-v0.5.115-darwin-arm64.dmg",
