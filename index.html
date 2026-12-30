@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian VPN — стабильное защищённое соединение</title>
+<meta name="description" content="Meridian — гибридный VPN-протокол, который обходит блокировку по белым спискам: трафик маскируется под видеозвонок. Для Windows, macOS, Android, iOS и роутеров.">
+<meta property="og:title" content="Meridian VPN — обход белых списков">
+<meta property="og:description" content="Гибридный протокол, который маскирует трафик под видеозвонок и обходит блокировку по белым спискам, а не только по IP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meridianvpn.org">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta name="theme-color" content="#0b0d12">
+<meta name="yandex-verification" content="9670b3907f13934a" />
+<link rel="canonical" href="https://meridianvpn.org">
+<!-- Настоящие файлы, а не data: URI (задача 26.09.2026): избранное Google
+     показывало пустой кружок вместо логотипа в выдаче — сервис favicon
+     Google запрашивает иконку ОТДЕЛЬНЫМ HTTP-запросом и data: URI для этого
+     не годится, нужен файл по обычному адресу. SVG остаётся основным (чёткий
+     на любом экране), PNG и .ico — запасные для того, что SVG не читает. -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Почему это работает лучше обычного VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Обычные VPN-протоколы легко распознаются на уровне сети. Наше соединение замаскировано под другой, разрешённый тип трафика, поэтому продолжает работать в сетях, где классические VPN перестают отвечать."}}, {"@type": "Question", "name": "Сколько устройств можно подключить на один ключ?", "acceptedAnswer": {"@type": "Answer", "text": "Один ключ — одно устройство."}}, {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "СБП, банковской картой (российской или зарубежной) или криптовалютой — через встроенное окно оплаты."}}, {"@type": "Question", "name": "Есть бесплатный вариант?", "acceptedAnswer": {"@type": "Answer", "text": "На роутере панель Meridian ставится и настраивается бесплатно за пару минут — платите только за подписку самого сервиса. Также в блоге есть бесплатная инструкция по базовой настройке подключения."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/", "logo": "https://meridianvpn.org/assets/logo.svg", "sameAs": ["https://t.me/computers_club", "https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Meridian VPN", "description": "Подписка на VPN-доступ Meridian — 1, 6, 12 или 24 месяца", "brand": {"@type": "Brand", "name": "Meridian"}, "image": "https://meridianvpn.org/assets/og-image.png", "offers": {"@type": "AggregateOffer", "priceCurrency": "RUB", "lowPrice": "299", "highPrice": "26990", "offerCount": "10", "url": "https://pay.meridianvpn.org/"}}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+<style>.nav-right .nav-account{background:linear-gradient(180deg,#195c43,#10432f);border-color:#548f72;color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,30,15,.35),0 10px 26px -10px rgba(20,100,60,.6)}@media(max-width:600px){.nav{flex-wrap:wrap;gap:10px}.nav-right{width:100%;justify-content:space-between;gap:5px}.nav-right .btn{padding:8px 9px;font-size:12px;white-space:nowrap}.lang-toggle button{padding:6px 8px}}</style>
+<style>.nav-right{flex-shrink:0}.nav-right .btn{white-space:nowrap}.nav-links a{white-space:nowrap}@media(min-width:861px) and (max-width:1279px){.nav{flex-wrap:wrap;row-gap:12px}.nav-right{order:2}.nav-links{order:3;flex:0 0 100%;justify-content:center;flex-wrap:wrap;column-gap:24px;row-gap:8px}}@media(min-width:1280px){.nav{max-width:1440px;width:calc(100% - 48px);margin-left:auto;margin-right:auto;gap:18px}}@media(max-width:600px){.nav-right{flex-wrap:wrap;justify-content:center}.nav-right .btn,.lang-toggle{flex-shrink:0}}section[id]{scroll-margin-top:calc(var(--site-header-height, 160px) + 16px)}</style>
+</head>
+<body>
+
+<!--
+  Плашка со ссылкой на зеркало (задача 18.09.2026, по образцу Amnezia) —
+  заметная, но не отвлекающая: тонкая строка над шапкой, не баннер во весь
+  экран. Закрывается один раз, дальше не возвращается (localStorage) — чтобы
+  не мозолить глаза тем, у кого сайт и так открывается нормально.
+-->
+<div id="mirror-banner" class="mirror-banner">
+  <span data-lang="ru">Сайт не открывается без VPN? Используйте <a href="https://jincomputers.github.io/" target="_blank" rel="noopener">зеркало</a></span>
+  <span data-lang="en">Site not opening without a VPN? Use the <a href="https://jincomputers.github.io/" target="_blank" rel="noopener">mirror</a>.</span>
+</div>
+<script>if(location.hostname==='jincomputers.github.io'){var _mb=document.getElementById('mirror-banner');if(_mb)_mb.style.display='none';}</script>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ <span data-lang="ru">Meridian</span><span data-lang="en">Meridian</span></a></div>
+    <nav class="nav-links">
+      <a href="#how" data-lang="ru">Как это работает</a><a href="#how" data-lang="en">How it works</a>
+      <a href="/blog/" data-lang="ru">Блог</a><a href="/blog/" data-lang="en">Blog</a>
+      <a href="#pricing" data-lang="ru">Тарифы</a><a href="#pricing" data-lang="en">Pricing</a>
+      <a href="#tech" data-lang="ru">Технологии</a><a href="#tech" data-lang="en">Technology</a>
+      <a href="#b2b" data-lang="ru">Бизнесу</a><a href="#b2b" data-lang="en">For business</a>
+      <a href="#partners" data-lang="ru">Партнёрам</a><a href="#partners" data-lang="en">Partners</a>
+      <a href="#faq" data-lang="ru">Вопросы</a><a href="#faq" data-lang="en">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="#pricing" data-lang="ru">Оформить</a>
+      <a class="btn" href="#pricing" data-lang="en">Subscribe</a>
+      <div class="lang-toggle">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="btn nav-account" href="https://account.meridianvpn.org/account/" data-lang="ru">Личный кабинет</a><a class="btn nav-account" href="https://account.meridianvpn.org/account/" data-lang="en">My account</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="sky" aria-hidden="true">
+    <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
+    <i class="sat sa1"></i><i class="sat sa2"></i>
+  </div>
+  <h1>
+    <span data-lang="ru">Гибридный VPN с обходом белых списков</span>
+    <span data-lang="en">Hybrid VPN built to get past allowlist-only blocking</span>
+  </h1>
+  <div class="trial-note"><span data-lang="ru">🎁 3 дня бесплатно на всех устройствах — без карты</span><span data-lang="en">🎁 3-day free trial on all devices — no card required</span></div>
+  <div class="hero-cta">
+    <a class="btn" href="#pricing" data-lang="ru">Подключить</a>
+    <a class="btn" href="#pricing" data-lang="en">Get started</a>
+    <a class="btn btn-ghost" href="#how" data-lang="ru">Как это устроено</a>
+    <a class="btn btn-ghost" href="#how" data-lang="en">See how it works</a>
+  </div>
+  <div class="download-cta" id="download-cta">
+    <a id="dl-primary-btn" class="btn dl-primary hidden" href="https://github.com/JinComputers/meridian-windows/releases" target="_blank" rel="noopener"><span class="dl-os-label"></span></a>
+  </div>
+  <div class="gp-row"><a class="gp-badge" href="https://play.google.com/store/apps/details?id=org.meridianvpn.app" target="_blank" rel="noopener" aria-label="Доступно в Google Play" title="Google Play"><img src="/assets/google-play-badge.svg" alt="Доступно в Google Play" width="180" height="53" loading="lazy"></a></div>
+  <div class="platforms">
+    <a class="platform-link" href="https://github.com/JinComputers/meridian-android/releases/latest" target="_blank" rel="noopener">🤖 Android</a>
+    <a class="platform-link" data-os-link="ios" href="https://testflight.apple.com/join/aMQHnFtz" target="_blank" rel="noopener">📱 iOS</a>
+    <a class="platform-link" data-os-link="windows" href="https://github.com/JinComputers/meridian-windows/releases" target="_blank" rel="noopener">🪟 Windows</a>
+    <a class="platform-link" data-os-link="macos" href="https://github.com/JinComputers/meridian-macos/releases" target="_blank" rel="noopener">🍎 macOS</a>
+    <a class="platform-link" id="linux-download" href="https://github.com/JinComputers/meridian-linux/releases" title="Пакет .deb, x86-64">🐧 Linux</a>
+    <a class="platform-link" href="https://meridianvpn.org/blog/edinyy-ustanovshchik-router-meridian/" target="_blank" rel="noopener">📡 <span data-lang="ru">Роутер</span><span data-lang="en">Router</span></a>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Принцип работы</div><div class="tag" data-lang="en">How it works</div>
+      <h2 data-lang="ru">Просто, потому что работает без лишних настроек</h2>
+      <h2 data-lang="en">Simple, because it just works</h2>
+      <p data-lang="ru">Никаких сложных конфигов — получаете ключ, вставляете в приложение, готово.</p>
+      <p data-lang="en">No complex configs — get a key, paste it into the app, done.</p>
+    </div>
+    <div class="how">
+      <div class="how-step">
+        <div class="num">1</div>
+        <h4 data-lang="ru">Оформите доступ</h4><h4 data-lang="en">Get access</h4>
+        <p data-lang="ru">Оплатите ключ доступа.</p>
+        <p data-lang="en">Pay for your access key.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">2</div>
+        <h4 data-lang="ru">Получите ключ</h4><h4 data-lang="en">Receive your key</h4>
+        <p data-lang="ru">Персональный ключ привязывается к вашему устройству.</p>
+        <p data-lang="en">A personal key bound to your device.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">3</div>
+        <h4 data-lang="ru">Подключитесь</h4><h4 data-lang="en">Connect</h4>
+        <p data-lang="ru">Пошаговая инструкция под вашу платформу.</p>
+        <p data-lang="en">Step-by-step setup guide for your platform.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">4</div>
+        <h4 data-lang="ru">Готово</h4><h4 data-lang="en">Done</h4>
+        <p data-lang="ru">Соединение держится стабильно и автоматически восстанавливается.</p>
+        <p data-lang="en">The connection stays stable and self-recovers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Почему это работает</div><div class="tag" data-lang="en">Why it holds up</div>
+      <h2 data-lang="ru">Сделано для устойчивости, а не только для скорости</h2>
+      <h2 data-lang="en">Built for resilience, not just speed</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3 data-lang="ru">Устойчиво к сетевым помехам</h3><h3 data-lang="en">Resistant to network interference</h3>
+        <p data-lang="ru">Трафик замаскирован так, что его сложно отличить от обычного видеозвонка — работает там, где классические VPN блокируются.</p>
+        <p data-lang="en">Traffic is disguised to look like an ordinary video call — keeps working where classic VPNs get blocked.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔐</div>
+        <h3 data-lang="ru">Шифрование на каждом уровне</h3><h3 data-lang="en">Encryption at every layer</h3>
+        <p data-lang="ru">Современные криптографические протоколы, ключ привязан только к вашему устройству.</p>
+        <p data-lang="en">Modern cryptographic protocols, keys bound only to your device.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📡</div>
+        <h3 data-lang="ru">Все платформы и роутеры</h3><h3 data-lang="en">Every platform and routers</h3>
+        <p data-lang="ru">Windows, macOS, Android, iOS — и роутеры для всей сети дома или офиса.</p>
+        <p data-lang="en">Windows, macOS, Android, iOS — plus routers for a whole home or office network.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3 data-lang="ru">Без потери скорости</h3><h3 data-lang="en">No speed penalty</h3>
+        <p data-lang="ru">Многопоточное соединение — держит канал даже на высокоскоростных тарифах.</p>
+        <p data-lang="en">Multi-threaded connection — keeps up even on high-speed plans.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3 data-lang="ru">Автовосстановление</h3><h3 data-lang="en">Self-healing</h3>
+        <p data-lang="ru">Клиент сам следит за собой и перезапускается при сбоях — без вашего участия.</p>
+        <p data-lang="en">The client watches itself and restarts on failure — no action needed from you.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3 data-lang="ru">Поддержка на связи</h3><h3 data-lang="en">Real support</h3>
+        <p data-lang="ru">Отвечаем в Telegram и на почте <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a>, помогаем с настройкой на любой платформе.</p>
+        <p data-lang="en">We answer in Telegram and by email at <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a>, and help set up on any platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16.10.2026: раздел «Что внутри Meridian» — текст владельца, формулировки сверены с котами платформ. -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Преимущества Meridian</div><div class="tag" data-lang="en">Why Meridian</div>
+      <h2 data-lang="ru">Что внутри Meridian</h2>
+      <h2 data-lang="en">What's inside Meridian</h2>
+      <p data-lang="ru">Не просто VPN-приложение, а система, которая держит связь и защищает вашу сеть.</p>
+      <p data-lang="en">Not just a VPN app, but a system that keeps you connected and protects your network.</p>
+    </div>
+    <div class="grid3 features">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" opacity=".25" stroke="none"/></svg></div>
+        <h3><span data-lang="ru">Белый режим</span><span data-lang="en">Allowlist mode</span> <span class="feat-tag" data-lang="ru">Премиум</span><span class="feat-tag" data-lang="en">Premium</span></h3>
+        <p data-lang="ru">Для сетей, где провайдер пропускает только разрешённое: весь трафик идёт через Meridian. Российские сервисы и ваши исключения работают напрямую, режим включается одним переключателем.</p>
+        <p data-lang="en">For networks where the provider only lets approved traffic through: all traffic goes via Meridian. Russian services and your own exceptions stay direct, and the mode is one switch away.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></div>
+        <h3><span data-lang="ru">Kill Switch</span><span data-lang="en">Kill Switch</span></h3>
+        <p data-lang="ru">При обрыве соединения адреса из ваших списков на роутере не уходят в открытую сеть, пока туннель не поднимется снова. В приложении для Android защита держится, пока Meridian восстанавливает подключение.</p>
+        <p data-lang="en">If the connection drops, addresses from your lists on a router never go out to the open network until the tunnel is back up. In the Android app, protection holds while Meridian restores the connection.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></div>
+        <h3><span data-lang="ru">Защита всего дома</span><span data-lang="en">Your whole home</span></h3>
+        <p data-lang="ru">Meridian работает на роутерах с Entware (например, Keenetic) и OpenWrt: подключаются телевизор, приставка, консоль и всё, куда нельзя поставить приложение. Правила общие на всю сеть.</p>
+        <p data-lang="en">Meridian runs on Entware (e.g. Keenetic) and OpenWrt routers, covering the TV, set-top box, console and anything that cannot run an app. Rules apply to the whole network.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg></div>
+        <h3><span data-lang="ru">Чёрный режим</span><span data-lang="en">Blocklist mode</span></h3>
+        <p data-lang="ru">Через туннель идёт только заблокированное и то, что нужно вам. Остальное работает напрямую, без потери скорости, — режим на каждый день.</p>
+        <p data-lang="en">Only what is blocked or what you choose goes through the tunnel. Everything else stays direct with no speed loss — a mode for everyday use.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6H14a4 4 0 0 1 0 8H10a4 4 0 0 0 0 0"/></svg></div>
+        <h3><span data-lang="ru">Умная маршрутизация</span><span data-lang="en">Smart routing</span></h3>
+        <p data-lang="ru">Списки доменов и адресов решают, что идёт через туннель, а что мимо. Банки, госуслуги и маркетплейсы открываются без отключения VPN, а свои исключения добавляются в пару нажатий.</p>
+        <p data-lang="en">Domain and address lists decide what goes through the tunnel and what bypasses it. Banks, government services and marketplaces open without turning the VPN off, and your own exceptions take a couple of taps.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3><span data-lang="ru">Свой защищённый DNS</span><span data-lang="en">Own protected DNS</span></h3>
+        <p data-lang="ru">Обычный DNS видит провайдер, и он может подменять ответы. На роутере в чёрном режиме запросы к доменам из ваших списков идут доверенным серверам по шифрованному каналу, в белом — все внешние запросы; остальное идёт как обычно, а имена домашних устройств работают как раньше.</p>
+        <p data-lang="en">Your provider sees ordinary DNS and can tamper with the answers. On a router, in blocklist mode lookups for domains on your lists go to trusted servers over an encrypted channel, in allowlist mode all external lookups do; everything else goes as usual, and your home devices keep their names.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3"/><path d="M20 17H9l3 3"/></svg></div>
+        <h3><span data-lang="ru">Сам выбирает подключение</span><span data-lang="en">Picks the connection itself</span></h3>
+        <p data-lang="ru">Если один способ связи не работает, Meridian сам пробует другие. Ничего не нужно менять вручную.</p>
+        <p data-lang="en">If one way of connecting does not work, Meridian tries the others on its own. Nothing to change by hand.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg></div>
+        <h3><span data-lang="ru">Живучесть</span><span data-lang="en">Resilience</span></h3>
+        <p data-lang="ru">Основной выход и резервная площадка Meridian — в разных странах и у разных провайдеров. Если основная площадка выйдет из строя, связь переедет на резервную.</p>
+        <p data-lang="en">Meridian’s main exit and its backup site are in different countries and with different providers. If the main site fails, service moves to the backup.</p>
+      </div>
+    </div>
+    <div class="features-compact">
+      <div class="card card-compact">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 19 4"/><path d="M16 7l2.5 2.5"/><path d="M14 9l2 2"/></svg></div>
+        <h3><span data-lang="ru">Ключ на каждое устройство</span><span data-lang="en">A key per device</span></h3>
+        <p data-lang="ru">У каждого устройства свой ключ. Потеряли телефон или хотите отключить чьё-то устройство — отключается один ключ, остальные работают.</p>
+        <p data-lang="en">Every device has its own key. Lost a phone or want to cut someone off — one key is switched off, the rest keep working.</p>
+      </div>
+      <div class="card card-compact">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M7 18h5"/><rect x="17" y="8" width="4.5" height="11" rx="1"/></svg></div>
+        <h3><span data-lang="ru">Все платформы</span><span data-lang="en">Every platform</span></h3>
+        <p data-lang="ru">Android, iOS, Windows, Mac и роутеры с Entware (например, Keenetic) и OpenWrt. Один ключ подходит для любой платформы, роутеры — на тарифе Премиум.</p>
+        <p data-lang="en">Android, iOS, Windows, Mac and Entware (e.g. Keenetic) or OpenWrt routers. One key works on any platform; routers require Premium.</p>
+      </div>
+      <div class="card card-compact">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></div>
+        <h3><span data-lang="ru">Тарифы без сюрпризов</span><span data-lang="en">Plans without surprises</span></h3>
+        <p data-lang="ru">Базовый и Премиум, на 1 или 5 устройств, без скрытых платежей. Оплата картой, через СБП или криптовалютой.</p>
+        <p data-lang="en">Basic and Premium, for 1 or 5 devices, with no hidden charges. Pay by card, via SBP or with crypto.</p>
+      </div>
+      <div class="card card-compact">
+        <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z"/><path d="M8.5 10.5h7"/></svg></div>
+        <h3><span data-lang="ru">Поддержка</span><span data-lang="en">Support</span></h3>
+        <p data-lang="ru">Пошаговые инструкции в Telegram-боте и на сайте. На тарифе «Премиум» — личная помощь с подключением.</p>
+        <p data-lang="en">Step-by-step guides in the Telegram bot and on the site. On Premium, you get personal help getting connected.</p>
+      </div>
+    </div>
+    <div class="features-cta">
+      <a class="btn" href="#pricing" data-lang="ru">Выбрать тариф</a>
+      <a class="btn" href="#pricing" data-lang="en">Choose a plan</a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Тарифы</div><div class="tag" data-lang="en">Pricing</div>
+      <h2 data-lang="ru">Прозрачно и без скрытых условий</h2>
+      <h2 data-lang="en">Transparent, no hidden terms</h2>
+    </div>
+    <!-- 16.10.2026: сетка владельца — Базовый/Премиум × 1/5 устройств. -->
+    <div class="pricing">
+      <div class="price-card" style="--m-order:1">
+        <h3 data-lang="ru">Базовый · 1 устройство</h3><h3 data-lang="en">Basic · 1 device</h3>
+        <div class="amount">299 ₽</div>
+        <div class="period"><span data-lang="ru">в месяц</span><span data-lang="en">per month</span></div>
+        <ul>
+          <li data-lang="ru">1 ключ — 1 устройство</li><li data-lang="en">1 key, 1 device</li>
+          <li data-lang="ru">Обход белых списков</li><li data-lang="en">Allowlist bypass</li>
+          <li data-lang="ru">Поддержка — пошаговые инструкции в боте и на сайте</li><li data-lang="en">Support: step-by-step guides in the bot and on the site</li>
+          <li data-lang="ru">Доступ к нейросетям: ChatGPT, Claude, Gemini</li><li data-lang="en">Access to AI services: ChatGPT, Claude, Gemini</li>
+          <li data-lang="ru">Безлимитный трафик, скорость до 30 Мбит/с</li><li data-lang="en">Unlimited traffic, up to 30 Mbps</li>
+        </ul>
+        <div class="not-in">
+          <div class="not-in-h"><span data-lang="ru">Нет в базовом:</span><span data-lang="en">Not in Basic:</span></div>
+          <ul>
+          <li class="no" data-lang="ru">Максимальная скорость без ограничений</li><li class="no" data-lang="en">Full uncapped speed</li>
+          <li class="no" data-lang="ru">Белый режим</li><li class="no" data-lang="en">Allowlist (white) mode</li>
+          <li class="no" data-lang="ru">Роутеры с Entware и OpenWrt</li><li class="no" data-lang="en">Entware and OpenWrt routers</li>
+          <li class="no" data-lang="ru">Личная поддержка</li><li class="no" data-lang="en">Personal support</li>
+          <li class="no" data-lang="ru">YouTube в 8K без рекламы</li><li class="no" data-lang="en">YouTube in 8K, ad-free</li>
+          </ul>
+        </div>
+        <div class="price-opts">
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=b1"><span data-lang="ru">1 месяц <small>299 ₽/мес за устройство</small></span><span data-lang="en">1 month <small>299 ₽/mo per device</small></span><b>299 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=b12"><span data-lang="ru">1 год <i class="save">−39%</i> <small>183 ₽/мес за устройство</small></span><span data-lang="en">1 year <i class="save">−39%</i> <small>183 ₽/mo per device</small></span><b>2 190 ₽</b></a>
+        </div>
+      </div>
+      <div class="price-card featured" data-badge="ДЛЯ СЕМЬИ" style="--m-order:2">
+        <h3 data-lang="ru">Базовый · 5 устройств</h3><h3 data-lang="en">Basic · 5 devices</h3>
+        <div class="amount">990 ₽</div>
+        <div class="period"><span data-lang="ru">в месяц — 198 ₽ за устройство</span><span data-lang="en">per month — 198 ₽ per device</span></div>
+        <ul>
+          <li data-lang="ru">5 отдельных ключей: себе и близким</li><li data-lang="en">5 separate keys: for you and your family</li>
+          <li data-lang="ru">Обход белых списков</li><li data-lang="en">Allowlist bypass</li>
+          <li data-lang="ru">Поддержка — пошаговые инструкции в боте и на сайте</li><li data-lang="en">Support: step-by-step guides in the bot and on the site</li>
+          <li data-lang="ru">Доступ к нейросетям: ChatGPT, Claude, Gemini</li><li data-lang="en">Access to AI services: ChatGPT, Claude, Gemini</li>
+          <li data-lang="ru">Безлимитный трафик, скорость до 30 Мбит/с</li><li data-lang="en">Unlimited traffic, up to 30 Mbps</li>
+        </ul>
+        <div class="not-in">
+          <div class="not-in-h"><span data-lang="ru">Нет в базовом:</span><span data-lang="en">Not in Basic:</span></div>
+          <ul>
+          <li class="no" data-lang="ru">Максимальная скорость без ограничений</li><li class="no" data-lang="en">Full uncapped speed</li>
+          <li class="no" data-lang="ru">Белый режим</li><li class="no" data-lang="en">Allowlist (white) mode</li>
+          <li class="no" data-lang="ru">Роутеры с Entware и OpenWrt</li><li class="no" data-lang="en">Entware and OpenWrt routers</li>
+          <li class="no" data-lang="ru">Личная поддержка</li><li class="no" data-lang="en">Personal support</li>
+          <li class="no" data-lang="ru">YouTube в 8K без рекламы</li><li class="no" data-lang="en">YouTube in 8K, ad-free</li>
+          </ul>
+        </div>
+        <div class="price-opts">
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=b5m1"><span data-lang="ru">1 месяц <small>198 ₽/мес за устройство</small></span><span data-lang="en">1 month <small>198 ₽/mo per device</small></span><b>990 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=fam"><span data-lang="ru">1 год <i class="save">−17%</i> <small>165 ₽/мес за устройство</small></span><span data-lang="en">1 year <i class="save">−17%</i> <small>165 ₽/mo per device</small></span><b>9 900 ₽</b></a>
+        </div>
+      </div>
+      <div class="price-card" style="--m-order:3">
+        <h3 data-lang="ru">Премиум · 1 устройство</h3><h3 data-lang="en">Premium · 1 device</h3>
+        <div class="amount">999 ₽</div>
+        <div class="period"><span data-lang="ru">в месяц</span><span data-lang="en">per month</span></div>
+        <ul>
+          <li data-lang="ru">1 ключ — 1 устройство</li><li data-lang="en">1 key, 1 device</li>
+          <li data-lang="ru">Обход белых списков</li><li data-lang="en">Allowlist bypass</li>
+          <li data-lang="ru">Роутеры с Entware и OpenWrt: вся сеть дома</li><li data-lang="en">Entware and OpenWrt routers: your whole home network</li>
+          <li data-lang="ru">Личная поддержка: поможем подключить</li><li data-lang="en">Personal support: we help you connect</li>
+          <li data-lang="ru">YouTube в 8K 60 к/с без рекламы</li><li data-lang="en">YouTube in 8K at 60 fps, ad-free</li>
+          <li data-lang="ru">Доступ к нейросетям: ChatGPT, Claude, Gemini</li><li data-lang="en">Access to AI services: ChatGPT, Claude, Gemini</li>
+          <li data-lang="ru">Безлимитный трафик, максимальная скорость</li><li data-lang="en">Unlimited traffic, maximum speed</li>
+        </ul>
+        <div class="price-opts">
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=m1"><span data-lang="ru">1 месяц <small>999 ₽/мес за устройство</small></span><span data-lang="en">1 month <small>999 ₽/mo per device</small></span><b>999 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=m6"><span data-lang="ru">6 месяцев <i class="save">−17%</i> <small>833 ₽/мес за устройство</small></span><span data-lang="en">6 months <i class="save">−17%</i> <small>833 ₽/mo per device</small></span><b>4 999 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=y1"><span data-lang="ru">1 год <i class="save">−25%</i> <small>750 ₽/мес за устройство</small></span><span data-lang="en">1 year <i class="save">−25%</i> <small>750 ₽/mo per device</small></span><b>8 999 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=y2"><span data-lang="ru">2 года <i class="save">−37%</i> <small>625 ₽/мес за устройство</small></span><span data-lang="en">2 years <i class="save">−37%</i> <small>625 ₽/mo per device</small></span><b>14 999 ₽</b></a>
+        </div>
+      </div>
+      <div class="price-card featured" data-badge="ВЫГОДНЕЕ" style="--m-order:4">
+        <h3 data-lang="ru">Премиум · 5 устройств</h3><h3 data-lang="en">Premium · 5 devices</h3>
+        <div class="amount">2 990 ₽</div>
+        <div class="period"><span data-lang="ru">в месяц — 598 ₽ за устройство</span><span data-lang="en">per month — 598 ₽ per device</span></div>
+        <ul>
+          <li data-lang="ru">5 отдельных ключей: себе и близким</li><li data-lang="en">5 separate keys: for you and your family</li>
+          <li data-lang="ru">Обход белых списков</li><li data-lang="en">Allowlist bypass</li>
+          <li data-lang="ru">Роутеры с Entware и OpenWrt: вся сеть дома</li><li data-lang="en">Entware and OpenWrt routers: your whole home network</li>
+          <li data-lang="ru">Личная поддержка: поможем подключить</li><li data-lang="en">Personal support: we help you connect</li>
+          <li data-lang="ru">YouTube в 8K 60 к/с без рекламы</li><li data-lang="en">YouTube in 8K at 60 fps, ad-free</li>
+          <li data-lang="ru">Доступ к нейросетям: ChatGPT, Claude, Gemini</li><li data-lang="en">Access to AI services: ChatGPT, Claude, Gemini</li>
+          <li data-lang="ru">Безлимитный трафик, максимальная скорость</li><li data-lang="en">Unlimited traffic, maximum speed</li>
+        </ul>
+        <div class="price-opts">
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=p5m1"><span data-lang="ru">1 месяц <small>598 ₽/мес за устройство</small></span><span data-lang="en">1 month <small>598 ₽/mo per device</small></span><b>2 990 ₽</b></a>
+          <a class="price-opt" href="https://pay.meridianvpn.org/?plan=p5y1"><span data-lang="ru">1 год <i class="save">−25%</i> <small>450 ₽/мес за устройство</small></span><span data-lang="en">1 year <i class="save">−25%</i> <small>450 ₽/mo per device</small></span><b>26 990 ₽</b></a>
+        </div>
+      </div>
+    </div>
+    <div class="pay-chips" aria-label="Способы оплаты">
+      <span class="pay-chips-h"><span data-lang="ru">Оплата:</span><span data-lang="en">Pay with:</span></span>
+      <span class="pay-chip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span data-lang="ru">СБП</span><span data-lang="en">SBP</span></span>
+      <span class="pay-chip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span data-lang="ru">Банковская карта</span><span data-lang="en">Bank card</span></span>
+      <span class="pay-chip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5M9.5 7v10"/></svg><span data-lang="ru">Криптовалюта</span><span data-lang="en">Crypto</span></span>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption data-lang="ru">Базовый или Премиум</caption><caption data-lang="en">Basic or Premium</caption>
+        <thead><tr><th></th><th><span data-lang="ru">Базовый</span><span data-lang="en">Basic</span></th><th><span data-lang="ru">Премиум</span><span data-lang="en">Premium</span></th></tr></thead>
+        <tbody>
+          <tr><td><span data-lang="ru">Безлимитный трафик</span><span data-lang="en">Unlimited traffic</span></td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Скорость</span><span data-lang="en">Speed</span></td><td><span data-lang="ru">до 30 Мбит/с</span><span data-lang="en">up to 30 Mbps</span></td><td><span data-lang="ru">максимальная</span><span data-lang="en">maximum</span></td></tr>
+          <tr><td><span data-lang="ru">Доступ к нейросетям: ChatGPT, Claude, Gemini</span><span data-lang="en">AI services: ChatGPT, Claude, Gemini</span></td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Приложения для Windows, macOS, Android, iOS</span><span data-lang="en">Apps for Windows, macOS, Android, iOS</span></td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Обход белых списков</span><span data-lang="en">Allowlist bypass</span></td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Белый режим</span><span data-lang="en">Allowlist (white) mode</span></td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Роутеры с Entware и OpenWrt: вся сеть дома</span><span data-lang="en">Entware and OpenWrt routers: whole home network</span></td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">YouTube в 8K 60 к/с без рекламы</span><span data-lang="en">YouTube in 8K at 60 fps, ad-free</span></td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td><span data-lang="ru">Поддержка</span><span data-lang="en">Support</span></td><td><span data-lang="ru">инструкции в боте и на сайте</span><span data-lang="en">guides in the bot and on the site</span></td><td><span data-lang="ru">личная: поможем подключить</span><span data-lang="en">personal: we help you connect</span></td></tr>
+        </tbody>
+      </table>
+      <p class="cmp-hint" data-lang="ru">Нужен белый режим или роутер — берите Премиум. Для телефона и компьютера в обычных условиях хватит Базового.</p>
+      <p class="cmp-hint" data-lang="en">Need allowlist mode or a router? Choose Premium. For a phone or computer in ordinary conditions, Basic is enough.</p>
+    </div>
+    <div class="promo-banner">
+      <span data-lang="ru">🎟 Есть промокод? Он даёт скидку на все тарифы «Премиум» — введите его на странице оплаты.</span>
+      <span data-lang="en">🎟 Have a promo code? It gives a discount on all Premium plans — enter it on the payment page.</span>
+    </div>
+    <div class="trust-strip">
+      <p><b data-lang="ru">Более 250 устройств</b><b data-lang="en">250+ devices</b> <span data-lang="ru">подключали к Meridian за всё время.</span><span data-lang="en">have been connected to Meridian to date.</span></p>
+      <p><span data-lang="ru">Что-то не работает или не получается подключить? Напишите на</span><span data-lang="en">Something not working or can't connect? Write to</span> <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a> — <span data-lang="ru">поможем.</span><span data-lang="en">we will help.</span></p>
+    </div>
+  </div>
+</section>
+
+<!--
+  БЛОК «ТЕХНОЛОГИИ/ШИФРОВАНИЕ» — текст утверждён владельцем 17.09.2026,
+  перенесён как есть. НЕ ДОБАВЛЯТЬ от себя технические детали (порты, тайминги,
+  побайтовую структуру пакета, название сервиса-прикрытия для резервного пути) —
+  формулировки уже прошли фильтр ограничений, расширять их нельзя.
+  НЕ ПУБЛИКОВАТЬ без явной отмашки владельца после просмотра предпросмотра.
+-->
+<section id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Технологии</div><div class="tag" data-lang="en">Technology</div>
+      <h2 data-lang="ru">Как Meridian обходит белые списки</h2>
+      <h2 data-lang="en">How Meridian gets past allowlist-only blocking</h2>
+      <p data-lang="ru">Meridian использует собственный протокол, а не готовое решение «из коробки»: мы взяли открытые, проверенные временем технологии и добавили свой слой шифрования и маскировки поверх них. В результате трафик выглядит как обычный видеозвонок, а не как VPN-соединение, и проходит там, где разрешён только заранее одобренный трафик.</p>
+      <p data-lang="en">Meridian runs on its own protocol, not an off-the-shelf solution: we took open, time-tested technologies and added our own layer of encryption and disguise on top. As a result, the traffic looks like an ordinary video call, not a VPN connection, and gets through where only pre-approved traffic is allowed.</p>
+    </div>
+
+    <ul class="tech-advantages">
+      <li data-lang="ru">Трафик маскируется под видеозвонок, а не выглядит как классический VPN — сложнее обнаружить и заблокировать по характерным признакам</li>
+      <li data-lang="en">Traffic is disguised as a video call rather than looking like a classic VPN — harder to detect and block by characteristic signs</li>
+      <li data-lang="ru">Шифрование ChaCha20-Poly1305 (256 бит) — современный, быстрый алгоритм, оптимизированный для процессоров без аппаратного ускорения (в том числе для роутеров)</li>
+      <li data-lang="en">ChaCha20-Poly1305 encryption (256-bit) — a modern, fast algorithm optimized for processors without hardware acceleration (routers included)</li>
+      <li data-lang="ru">Автоматическое переключение между несколькими способами подключения — если один путь недоступен, приложение само пробует следующий, без участия пользователя</li>
+      <li data-lang="en">Automatic switching between several connection methods — if one path is unavailable, the app tries the next one by itself, with no action from the user</li>
+      <li data-lang="ru">Фоновая проверка каждые 15 минут: если стал доступен более быстрый прямой путь — соединение аккуратно переключается на него само</li>
+      <li data-lang="en">A background check every 15 minutes: if a faster direct path becomes available, the connection quietly switches to it on its own</li>
+      <li data-lang="ru">Оптимизация под слабое железо — уменьшена нагрузка на процессор там, где дополнительный слой шифрования не давал дополнительной защиты</li>
+      <li data-lang="en">Optimized for weaker hardware — CPU load is reduced wherever an extra encryption layer wasn't adding real protection</li>
+    </ul>
+
+    <div class="tech-details">
+      <h3 data-lang="ru">Для тех, кому интересны детали</h3>
+      <h3 data-lang="en">For those interested in the details</h3>
+      <p data-lang="ru">Meridian не является форком WireGuard, OpenVPN или Shadowsocks. Это собственный протокол, построенный на открытых библиотеках транспортного уровня — тех же классов технологий, что используются в инфраструктуре браузерных видеозвонков (WebRTC). Поверх них реализован свой формат пакетов, имитирующий структуру RTP (протокол передачи голоса и видео в реальном времени) — с правдоподобными полями и переменной длиной пакета, чтобы трафик не имел фиксированного, легко узнаваемого паттерна.</p>
+      <p data-lang="en">Meridian is not a fork of WireGuard, OpenVPN or Shadowsocks. It is a protocol of our own, built on open transport-layer libraries — the same class of technology used in the infrastructure behind browser-based video calls (WebRTC). On top of them we implemented our own packet format that mimics the structure of RTP (the real-time voice and video transport protocol) — with plausible fields and a variable packet length, so the traffic has no fixed, easily recognizable pattern.</p>
+      <p data-lang="ru">Шифруется только содержимое пакетов — тем же алгоритмом, что указан выше, без изменений с самого запуска протокола. Заголовок пакета остаётся открытым: именно он делает пакет похожим на обычный видеозвонок, а стойкость защиты держится на ключах шифрования содержимого, а не на сокрытии самого факта соединения.</p>
+      <p data-lang="en">Only the packet contents are encrypted — with the same algorithm named above, unchanged since the protocol first launched. The packet header stays unencrypted: it's what makes the packet look like an ordinary video call, and the strength of the protection rests on the content-encryption keys, not on hiding the fact that a connection exists.</p>
+      <p data-lang="ru">При подключении Meridian перебирает несколько вариантов пути по порядку: сначала прямое соединение, при неудаче — через резервный маршрут, использующий ту же инфраструктуру, которой реально пользуются видеозвонки в сложных сетях. Если текущий способ работает — приложение на нём и остаётся; если нет — переходит к следующему автоматически.</p>
+      <p data-lang="en">When connecting, Meridian tries several path options in order: first a direct connection, then, on failure, a fallback route that uses the same infrastructure real video calls rely on in difficult networks. If the current method works, the app stays on it; if not, it moves to the next one automatically.</p>
+      <div class="tech-note">
+        <p data-lang="ru"><strong>Безопасность:</strong> сложность обнаружения строится на маскировке формы трафика, а не на секретности алгоритма шифрования — он открытый и широко проверен индустрией. Мы не публикуем точные технические параметры маскировки (тайминги, диапазоны длины пакетов, конкретную инфраструктуру резервного пути) — раскрытие таких деталей облегчило бы задачу системам блокировки, а безопасность соединения от этого не зависит.</p>
+        <p data-lang="en"><strong>Security:</strong> the difficulty of detection rests on disguising the shape of the traffic, not on keeping the encryption algorithm secret — it's open and widely vetted by the industry. We don't publish the exact technical parameters of the disguise (timings, packet-length ranges, the specific fallback-route infrastructure) — disclosing such details would make life easier for blocking systems, and the security of the connection doesn't depend on them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b2b">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Бизнесу</div><div class="tag" data-lang="en">For business</div>
+      <h2 data-lang="ru">Meridian для бизнеса</h2>
+      <h2 data-lang="en">Meridian for business</h2>
+      <p data-lang="ru">Установите один раз на роутер — защита работает для всей сети офиса сразу, без клиента на каждом устройстве.</p>
+      <p data-lang="en">Set it up once on the router — protection covers the whole office network at once, no client needed on every device.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h3 data-lang="ru">Вся сеть, а не одно устройство</h3><h3 data-lang="en">The whole network, not one device</h3>
+        <p data-lang="ru">Настройте один раз на роутере — и все компьютеры, кассы, камеры и телефоны в офисе работают через защищённое соединение автоматически. Не нужно устанавливать и настраивать VPN на каждом устройстве отдельно.</p>
+        <p data-lang="en">Set it up once on the router — every computer, POS terminal, camera and phone in the office runs through the protected connection automatically. No need to install and configure a VPN on each device separately.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔓</div>
+        <h3 data-lang="ru">Работает и там, где включены белые списки</h3><h3 data-lang="en">Works even where allowlist-only blocking is on</h3>
+        <p data-lang="ru">Протокол Meridian умеет автоматически переключаться между несколькими способами подключения, если один из них перестаёт работать — без участия сотрудников и без разрывов в работе критичных сервисов: приёма платежей, работы с зарубежными поставщиками и облачными сервисами.</p>
+        <p data-lang="en">The Meridian protocol automatically switches between several connection methods if one stops working — with no action from employees and no interruptions to critical services: payment processing, work with overseas suppliers and cloud services.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3 data-lang="ru">Помогаем настроить и поддерживаем дальше</h3><h3 data-lang="en">We help set it up and support it after</h3>
+        <p data-lang="ru">Поможем выбрать подходящий роутер и прошивку, настроим панель управления удалённо или пришлём пошаговую инструкцию. При появлении новых способов обхода ограничений — обновления приходят на роутер так же, как и на обычный клиент.</p>
+        <p data-lang="en">We'll help pick the right router and firmware, set up the management panel remotely, or send a step-by-step guide. As new ways around restrictions appear, updates reach the router the same way they reach a regular client.</p>
+      </div>
+    </div>
+    <!-- корпоративные пакеты (12.10.2026) -->
+    <style>
+      #b2b .b2b-paket{margin-top:64px;}
+      #b2b .b2b-podzag{font-size:28px;font-weight:700;letter-spacing:-0.01em;text-align:center;text-wrap:balance;}
+      #b2b .b2b-vvod{max-width:680px;margin:12px auto 28px;text-align:center;color:var(--text-dim);font-size:17px;line-height:1.55;}
+      #b2b .b2b-ceny{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+      #b2b .b2b-ceny .price-card{min-width:0;padding:24px 20px;}
+      #b2b .b2b-ceny .amount{font-size:30px;white-space:nowrap;}
+      #b2b .b2b-ceny .period{margin-bottom:0;}
+      #b2b .b2b-ustanovka{text-align:center;color:var(--text-dim);font-size:16px;margin:18px 0 28px;}
+      #b2b .b2b-ustanovka b{color:var(--text);font-weight:700;white-space:nowrap;}
+      #b2b .b2b-vhodit{max-width:680px;margin:0 auto;}
+      #b2b .b2b-vhodit ul{margin-bottom:0;}
+      @media (max-width:1000px){#b2b .b2b-ceny{grid-template-columns:repeat(2,minmax(0,1fr));}}
+      @media (max-width:600px){#b2b .b2b-ceny{grid-template-columns:1fr;}#b2b .b2b-podzag{font-size:24px;}}
+    </style>
+    <div class="b2b-paket">
+      <h3 class="b2b-podzag" data-lang="ru">Выделенный сервер для команды</h3><h3 class="b2b-podzag" data-lang="en">A dedicated server for your team</h3>
+      <p class="b2b-vvod" data-lang="ru">Компания получает собственный сервер Meridian с&nbsp;отдельным адресом — его не затрагивают ограничения, наложенные на общие серверы. Установку, настройку и поддержку ведёт разработчик Meridian лично.</p><p class="b2b-vvod" data-lang="en">Your company gets its own Meridian server with a separate address — restrictions placed on shared servers don&rsquo;t affect it. Installation, setup and support are handled personally by the Meridian developer.</p>
+      <div class="b2b-ceny">
+        <div class="price-card">
+          <h3 data-lang="ru">До 10 сотрудников</h3><h3 data-lang="en">Up to 10 employees</h3>
+          <div class="amount" data-lang="ru">6&nbsp;900&nbsp;₽</div><div class="amount" data-lang="en">6,900&nbsp;₽</div>
+          <div class="period" data-lang="ru">в месяц · 690&nbsp;₽ за человека</div><div class="period" data-lang="en">per month · 690&nbsp;₽ per person</div>
+        </div>
+        <div class="price-card">
+          <h3 data-lang="ru">До 25 сотрудников</h3><h3 data-lang="en">Up to 25 employees</h3>
+          <div class="amount" data-lang="ru">14&nbsp;900&nbsp;₽</div><div class="amount" data-lang="en">14,900&nbsp;₽</div>
+          <div class="period" data-lang="ru">в месяц · 596&nbsp;₽ за человека</div><div class="period" data-lang="en">per month · 596&nbsp;₽ per person</div>
+        </div>
+        <div class="price-card">
+          <h3 data-lang="ru">До 50 сотрудников</h3><h3 data-lang="en">Up to 50 employees</h3>
+          <div class="amount" data-lang="ru">24&nbsp;900&nbsp;₽</div><div class="amount" data-lang="en">24,900&nbsp;₽</div>
+          <div class="period" data-lang="ru">в месяц · 498&nbsp;₽ за человека</div><div class="period" data-lang="en">per month · 498&nbsp;₽ per person</div>
+        </div>
+        <div class="price-card">
+          <h3 data-lang="ru">Больше 50</h3><h3 data-lang="en">More than 50</h3>
+          <div class="amount" data-lang="ru">По&nbsp;запросу</div><div class="amount" data-lang="en">On&nbsp;request</div>
+          <div class="period" data-lang="ru">цена под размер команды</div><div class="period" data-lang="en">priced for your team size</div>
+        </div>
+      </div>
+      <p class="b2b-ustanovka" data-lang="ru">Разовая установка и настройка — <b>10&nbsp;000&nbsp;₽</b></p><p class="b2b-ustanovka" data-lang="en">One-time installation and setup — <b>10,000&nbsp;₽</b></p>
+      <div class="price-card b2b-vhodit">
+        <h3 data-lang="ru">Во все пакеты входит</h3><h3 data-lang="en">Included in every plan</h3>
+        <ul>
+            <li data-lang="ru">собственный сервер с отдельным IP-адресом</li><li data-lang="en">your own server with a dedicated IP address</li>
+            <li data-lang="ru">доступ для всех устройств сотрудников: Windows, macOS, Android, iOS, роутеры</li><li data-lang="en">access for all employee devices: Windows, macOS, Android, iOS, routers</li>
+            <li data-lang="ru">выдача и отзыв доступа для каждого сотрудника</li><li data-lang="en">granting and revoking access for each employee</li>
+            <li data-lang="ru">установка и настройка под ключ</li><li data-lang="en">turnkey installation and setup</li>
+            <li data-lang="ru">поддержка напрямую от разработчика</li><li data-lang="en">support directly from the developer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-cta" style="margin-top:40px;">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" data-lang="ru">Обсудить в Telegram</a>
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" data-lang="en">Discuss on Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!--
+  Пересмотрено 19.09.2026: публикуем с открытыми условиями (30%/20%), прежний
+  черновик с плейсхолдером и полем «Компания» заменён.
+
+  ЭТО НЕ реферальная программа (бонусные дни за приглашённого пользователя) —
+  та работает как раньше и здесь не упоминается. Это отдельная программа для
+  бизнес-партнёров: агентств, реселлеров, интеграторов, блогеров с аудиторией.
+
+  Форма отправляет на pay.meridianvpn.org/api/partner-lead (meridian-pay,
+  partner.go) — оттуда уходит уведомление в тот же админ-чат Telegram, куда
+  падают заявки на оплату, и письмо на support@meridianvpn.org через Resend.
+  Поле website — honeypot, скрыто CSS; обычный человек его не видит и не
+  заполняет, бот-заполнитель форм — заполняет, и такую заявку ручка тихо
+  проглатывает (отвечает как обычному успеху, никому не шлёт).
+
+  Учёт начислений (кто партнёр, ставка, дата привязки клиента) — ПОКА ВРУЧНУЮ,
+  не автоматизирован: механику отслеживания продлений от приведённых клиентов
+  ещё предстоит продумать (см. отчёт владельцу от 19.09.2026).
+-->
+<section id="partners">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Партнёрам</div><div class="tag" data-lang="en">Partners</div>
+      <h2 data-lang="ru">Партнёрская программа</h2>
+      <h2 data-lang="en">Partner program</h2>
+      <p data-lang="ru"><a class="btn btn-ghost" href="https://partner.meridianvpn.org/" target="_blank" rel="noopener noreferrer">Демо партнёрского кабинета</a></p>
+      <p data-lang="en"><a class="btn btn-ghost" href="https://partner.meridianvpn.org/" target="_blank" rel="noopener noreferrer">Partner dashboard demo</a></p>
+      <p data-lang="ru">Приводите клиентов и получайте вознаграждение с каждой оплаты: 30% с первой подписки приведённого клиента и 20% с каждого его продления в дальнейшем.</p>
+      <p data-lang="en">Bring in clients and earn a reward from every payment: 30% of a referred client's first subscription, and 20% of every renewal after that.</p>
+      <p data-lang="ru">Подходит агентствам, блогерам с аудиторией, IT-интеграторам — любому, кто может рекомендовать Meridian бизнесу или частным пользователям.</p>
+      <p data-lang="en">A good fit for agencies, bloggers with an audience, IT integrators — anyone who can recommend Meridian to businesses or individuals.</p>
+      <p data-lang="ru">Заполните форму, либо напишите нам в <a href="https://t.me/jincomputers_bot" target="_blank">Telegram</a> или на почту <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a>.</p>
+      <p data-lang="en">Fill in the form, or write to us on <a href="https://t.me/jincomputers_bot" target="_blank">Telegram</a> or by email at <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a>.</p>
+    </div>
+    <form id="partner-form" class="partner-form" novalidate>
+      <input type="text" name="name" required maxlength="200" data-lang-placeholder-ru="Имя" data-lang-placeholder-en="Name">
+      <input type="email" name="contact" required maxlength="200" data-lang-placeholder-ru="Email" data-lang-placeholder-en="Email">
+      <textarea name="comment" maxlength="2000" rows="3" data-lang-placeholder-ru="Подробнее о вашей аудитории" data-lang-placeholder-en="Tell us about your audience"></textarea>
+      <!-- honeypot: обычным полям людей не соответствует ничего похожего рядом,
+           видят его только автозаполнители форм и простые боты -->
+      <input type="text" name="website" class="partner-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn" data-lang="ru">Присоединиться</button>
+      <button type="submit" class="btn" data-lang="en">Join</button>
+      <p class="partner-form-privacy" data-lang="ru">Отправляя форму, вы соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.</p>
+      <p class="partner-form-privacy" data-lang="en">By submitting the form, you agree to our <a href="/en/privacy/">privacy policy</a>.</p>
+      <p class="partner-form-status" data-lang="ru" hidden></p>
+      <p class="partner-form-status" data-lang="en" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag" data-lang="ru">Вопросы</div><div class="tag" data-lang="en">FAQ</div>
+      <h2 data-lang="ru">Частые вопросы</h2>
+      <h2 data-lang="en">Frequently asked</h2>
+    </div>
+    <details class="faq-item" open>
+      <summary><span data-lang="ru">Почему это работает лучше обычного VPN?</span><span data-lang="en">Why does this work better than a regular VPN?</span></summary>
+      <p data-lang="ru">Многие сети сейчас блокируют «всё, кроме разрешённого» — по белым спискам, а не по чёрным. Обычный VPN-трафик в такой список не входит и режется независимо от протокола. Наше соединение замаскировано под трафик, который в белый список как раз входит (видеозвонок), поэтому продолжает работать там, где классические VPN уже не проходят.</p>
+      <p data-lang="en">Many networks now block «everything except what's explicitly allowed» — an allowlist, not a blocklist. Regular VPN traffic isn't on that list and gets cut regardless of protocol. Our connection is disguised as traffic that IS on the allowlist (a video call), so it keeps working where classic VPNs get cut off.</p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-lang="ru">Сколько устройств можно подключить на один ключ?</span><span data-lang="en">How many devices per key?</span></summary>
+      <p data-lang="ru">Один ключ — одно устройство.</p>
+      <p data-lang="en">One key — one device.</p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-lang="ru">Как оплатить?</span><span data-lang="en">How do I pay?</span></summary>
+      <p data-lang="ru">СБП, банковской картой (российской или зарубежной) или криптовалютой — через встроенное окно оплаты.</p>
+      <p data-lang="en">SBP, a bank card (Russian or international), or cryptocurrency — via the built-in payment window.</p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-lang="ru">Есть бесплатный вариант?</span><span data-lang="en">Is there a free option?</span></summary>
+      <p data-lang="ru">На роутере панель Meridian ставится и настраивается бесплатно за пару минут — платите только за подписку самого сервиса. Также в блоге есть <a href="/blog/besplatnyy-obhod-prostyh-blokirovok/">бесплатная инструкция по базовой настройке подключения</a>.</p>
+      <p data-lang="en">On a router, the Meridian panel installs and configures for free in a couple of minutes — you only pay for the service subscription itself. There's also a <a href="/blog/besplatnyy-obhod-prostyh-blokirovok/">free guide for getting around simple restrictions</a> on the blog.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><span data-lang="ru">© 2026 Meridian. Все права защищены.</span><span data-lang="en">© 2026 Meridian. All rights reserved.</span><div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <!-- Иконки-ссылки без подписи (задача 17.09.2026, дополнено 25.09.2026):
+         Android-клиент, роутер-клиент, настольный клиент под Windows, настольный
+         клиент под macOS, Telegram-канал, YouTube-канал. Все GitHub-репозитории
+         уже существуют. -->
+    <div class="icon-links" aria-label="Ссылки">
+      <a class="gp-badge gp-badge-foot" href="https://play.google.com/store/apps/details?id=org.meridianvpn.app" target="_blank" rel="noopener" aria-label="Доступно в Google Play" title="Google Play"><img src="/assets/google-play-badge.svg" alt="Доступно в Google Play" width="120" height="36" loading="lazy"></a>
+      <a class="icon-badge-wrap" href="https://github.com/JinComputers/meridian-android" target="_blank" rel="noopener" aria-label="GitHub: мобильный клиент (Android)" title="GitHub: мобильный клиент (Android)">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53l-.01-1.87c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 015.54 0c2.11-1.43 3.04-1.13 3.04-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.39.34.74 1.01.74 2.04l-.01 3.02c0 .29.2.64.76.53A10.52 10.52 0 0023 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+        <span class="icon-badge" aria-hidden="true">📱</span>
+      </a>
+      <a class="icon-badge-wrap" href="https://github.com/JinComputers/meridian-router" target="_blank" rel="noopener" aria-label="GitHub: клиент для роутера" title="GitHub: клиент для роутера">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53l-.01-1.87c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 015.54 0c2.11-1.43 3.04-1.13 3.04-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.39.34.74 1.01.74 2.04l-.01 3.02c0 .29.2.64.76.53A10.52 10.52 0 0023 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+        <span class="icon-badge" aria-hidden="true">📡</span>
+      </a>
+      <a class="icon-badge-wrap" href="https://github.com/JinComputers/meridian-windows/releases" target="_blank" rel="noopener" aria-label="Скачать клиент для Windows" title="Скачать клиент для Windows">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53l-.01-1.87c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 015.54 0c2.11-1.43 3.04-1.13 3.04-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.39.34.74 1.01.74 2.04l-.01 3.02c0 .29.2.64.76.53A10.52 10.52 0 0023 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+        <span class="icon-badge" aria-hidden="true">🪟</span>
+      </a>
+      <a class="icon-badge-wrap" href="https://github.com/JinComputers/meridian-macos/releases" target="_blank" rel="noopener" aria-label="Скачать клиент для macOS" title="Скачать клиент для macOS">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53l-.01-1.87c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 015.54 0c2.11-1.43 3.04-1.13 3.04-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.39.34.74 1.01.74 2.04l-.01 3.02c0 .29.2.64.76.53A10.52 10.52 0 0023 11.5C23 5.24 18.27.5 12 .5z"/></svg>
+        <span class="icon-badge" aria-hidden="true">🍎</span>
+      </a>
+      <a href="https://t.me/computers_club" target="_blank" rel="noopener" aria-label="Telegram-канал" title="Telegram-канал">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M21.9 3.6c-.3-.24-.72-.3-1.08-.16L2.6 10.6c-.4.15-.66.53-.65.96.01.43.29.8.7.93l4.63 1.49 2 6.02c.12.36.42.62.79.68.05.01.1.02.15.02.32 0 .62-.15.82-.42l2.42-3.28 4.55 3.36c.19.14.42.21.65.21.13 0 .27-.02.4-.08.36-.14.62-.47.68-.86L22.5 4.5c.06-.4-.1-.78-.6-.9zM8.8 13.3l-2.7-.87 11.4-6.8-8.7 7.67zm.98 4.3l-.7-2.1 1.6 1.2-.9.9zm5.9-.2l-4.9-3.6 6.4-5.6-1.5 9.2z"/></svg>
+      </a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank" rel="noopener" aria-label="YouTube-канал" title="YouTube-канал">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+      </a>
+    </div>
+    <div class="footer-links">
+      <span><span data-lang="ru">Поддержка:</span><span data-lang="en">Support:</span> <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></span>
+      <a href="/privacy/" data-lang="ru">Политика конфиденциальности</a><a href="/en/privacy/" data-lang="en">Privacy Policy</a>
+      <a href="/terms/" data-lang="ru">Пользовательское соглашение</a><a href="/en/terms/" data-lang="en">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.className = lang === 'en' ? 'lang-en' : '';
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    применитьПлейсхолдерыПартнёров(lang);
+    if (window._обновитьМеткуЗагрузки) window._обновитьМеткуЗагрузки();
+  }
+
+  // ЧЕРНОВИК формы партнёров (задача 19.09.2026, не опубликовано — см. комментарий
+  // у секции #partners). Плейсхолдеры — через data-атрибуты, а не через
+  // data-lang="ru"/"en" на самом <input>, потому что у input нет двух копий себя
+  // (в отличие от <span data-lang="ru">/<span data-lang="en"> везде на сайте):
+  // приходится переставлять атрибут placeholder, а не скрывать/показывать элемент.
+  function применитьПлейсхолдерыПартнёров(lang){
+    var форма = document.getElementById('partner-form');
+    if (!форма) return;
+    var поля = форма.querySelectorAll('[data-lang-placeholder-ru]');
+    for (var i = 0; i < поля.length; i++) {
+      var эл = поля[i];
+      эл.placeholder = эл.getAttribute(lang === 'en' ? 'data-lang-placeholder-en' : 'data-lang-placeholder-ru');
+    }
+  }
+  применитьПлейсхолдерыПартнёров('ru');
+
+  // Основная кнопка загрузки (задача 25.09.2026, поправлено 25.09.2026—
+  // убрано дублирование Android/роутера двумя списками подряд): определяем
+  // ОС посетителя и подставляем прямую ссылку на нужный файл из последнего
+  // релиза meridian-desktop-releases — и в кнопку, и в соответствующую
+  // ссылку списка платформ. Список .platforms виден всегда и без JS — это и
+  // есть «оставить скачивание для иных устройств».
+  (function(){
+    var ЗНАЧОК = { ios: '📱', windows: '🪟', macos: '🍎' };
+    var ПОДПИСЬ = {
+      ios:     { ru: 'Установить на iPhone', en: 'Install on iPhone' },
+      windows: { ru: 'Скачать для Windows', en: 'Download for Windows' },
+      macos:   { ru: 'Скачать для macOS',   en: 'Download for macOS' }
+    };
+
+    function определитьОС(){
+      // 24.10.2026: ОС телефона определяется по самому устройству, а не по запомненному выбору: у владельца на Android кнопка
+      // показывала «Установить на iPhone» из-за прежнего cookie mv_os=ios. Android — без основной кнопки (внизу значок Google Play).
+      var ua0 = navigator.userAgent || '';
+      if (/Android/i.test(ua0)) return null;
+      if (/iPhone|iPad|iPod/i.test(ua0)) return 'ios';
+      try { var сохр = document.cookie.match(/(?:^|; )mv_os=(ios|windows|macos)/); if (сохр) return сохр[1]; } catch (e) {}  // 18.10.2026: выбор платформы человеком запоминается (cookie mv_os)
+      var ua = navigator.userAgent || '';
+      var платформа = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      if (/Win/i.test(платформа) || /Windows/i.test(ua)) return 'windows';
+      if (/Mac/i.test(платформа) || /Macintosh/i.test(ua)) return 'macos';
+      return null;
+    }
+
+    function языкСтраницы(){
+      return document.documentElement.classList.contains('lang-en') ? 'en' : 'ru';
+    }
+
+    var ос = определитьОС();
+    if (!ос) return;
+    var кнопка = document.getElementById('dl-primary-btn');
+    if (!кнопка) return;
+    var метка = кнопка.querySelector('.dl-os-label');
+    var ссылкаСписка = document.querySelector('.platform-link[data-os-link="' + ос + '"]');
+
+    function обновитьМетку(){
+      if (метка) метка.textContent = ЗНАЧОК[ос] + ' ' + ПОДПИСЬ[ос][языкСтраницы()];
+    }
+    обновитьМетку();
+    кнопка.classList.remove('hidden');
+    window._обновитьМеткуЗагрузки = обновитьМетку;
+    // iPhone: прямая ссылка на TestFlight, релизы не опрашиваем.
+    if (ос === 'ios') { кнопка.href = 'https://testflight.apple.com/join/aMQHnFtz'; return; }
+    кнопка.href = ос === 'windows' ? 'https://github.com/JinComputers/meridian-windows/releases' : 'https://github.com/JinComputers/meridian-macos/releases';
+
+    window._meridianReleasesPromise = window._meridianReleasesPromise || fetch('/releases.json', { credentials: 'omit' })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    try {
+      window._meridianReleasesPromise
+        .then(function(m){
+          var info = m && m[ос];
+          if (info && info.url) {
+            кнопка.href = info.url;
+            if (ссылкаСписка) ссылкаСписка.href = info.url;
+          }
+        })
+        .catch(function(){ /* ссылка остаётся на страницу релиза */ });
+    } catch (e) {}
+  })();
+
+  (function(){
+    var форма = document.getElementById('partner-form');
+    if (!форма) return;
+    форма.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var lang = document.documentElement.className === 'lang-en' ? 'en' : 'ru';
+      var статусы = форма.querySelectorAll('.partner-form-status');
+      var показатьСтатус = function(текстRu, текстEn, ошибка){
+        for (var i = 0; i < статусы.length; i++) {
+          var эл = статусы[i];
+          эл.textContent = эл.getAttribute('data-lang') === 'en' ? текстEn : текстRu;
+          эл.hidden = false;
+          эл.classList.toggle('error', !!ошибка);
+        }
+      };
+      var данные = {
+        name: форма.name.value.trim(),
+        contact: форма.contact.value.trim(),
+        comment: форма.comment.value.trim(),
+        website: форма.website.value
+      };
+      if (!данные.name || !данные.contact) {
+        показатьСтатус('Заполните имя и email.', 'Please fill in name and email.', true);
+        return;
+      }
+      var кнопки = форма.querySelectorAll('button[type="submit"]');
+      for (var j = 0; j < кнопки.length; j++) кнопки[j].disabled = true;
+      fetch('https://pay.meridianvpn.org/api/partner-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(данные)
+      }).then(function(r){
+        if (!r.ok) throw new Error('код ' + r.status);
+        показатьСтатус('Заявка отправлена, мы свяжемся с вами.', 'Request sent — we will get in touch.', false);
+        форма.reset();
+      }).catch(function(){
+        показатьСтатус('Не получилось отправить. Напишите на support@meridianvpn.org.',
+          'Could not send. Please email support@meridianvpn.org.', true);
+      }).finally(function(){
+        for (var j = 0; j < кнопки.length; j++) кнопки[j].disabled = false;
+      });
+    });
+  })();
+
+  // UTM-метки для будущего дашборда по выручке (задача 17.09.2026): один раз
+  // за визит сохраняем их в sessionStorage и протаскиваем до pay.meridianvpn.org
+  // без правки. Если меток в URL нет — НЕ трогаем то, что уже лежит: иначе
+  // прямой переход по сайту без UTM стёр бы исходный источник визита.
+  (function(){
+    try {
+      if (sessionStorage.getItem('meridian_utm')) return;
+      var p = new URLSearchParams(window.location.search);
+      var source = p.get('utm_source') || '';
+      var medium = p.get('utm_medium') || '';
+      var campaign = p.get('utm_campaign') || '';
+      if (!source && !medium && !campaign) return;
+      sessionStorage.setItem('meridian_utm', JSON.stringify({ source: source, medium: medium, campaign: campaign }));
+    } catch (e) { /* приватный режим и т.п. — просто не размечаем визит */ }
+  })();
+
+  // Реферальный код (вариант A, задача 17.09.2026) — тот же приём, что и с UTM
+  // выше, но отдельным ключом: код должен пережить переход на pay.* даже если
+  // человек по дороге зашёл на страницу без ref, а сам код не должен путаться
+  // с UTM-меткой источника трафика (разные вещи, разное назначение).
+  (function(){
+    try {
+      if (sessionStorage.getItem('meridian_ref')) return;
+      var p = new URLSearchParams(window.location.search);
+      var ref = p.get('ref') || '';
+      if (!ref) return;
+      sessionStorage.setItem('meridian_ref', ref);
+    } catch (e) { /* приватный режим и т.п. — просто не размечаем визит */ }
+  })();
+</script>
+
+<script src="/assets/utm.js" defer></script>
+<script>
+/* Прямое скачивание последнего релиза через статический /releases.json (без CGNAT 403 на api.github.com). */
+(function () {
+  var p = window._meridianReleasesPromise || (window._meridianReleasesPromise = fetch('/releases.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }));
+  p.then(function (m) {
+      var map = [
+        { repo: 'meridian-windows', info: m.windows },
+        { repo: 'meridian-macos',   info: m.macos },
+        { repo: 'meridian-android', info: m.android }
+      ];
+      map.forEach(function (item) {
+        if (!item.info || !item.info.url) return;
+        var as = document.querySelectorAll('a[href^="https://github.com/JinComputers/' + item.repo + '/releases"]');
+        for (var i = 0; i < as.length; i++) {
+          as[i].href = item.info.url;
+          as[i].setAttribute('rel', 'noopener');
+          as[i].removeAttribute('target');
+        }
+      });
+      var linuxLink = document.getElementById('linux-download');
+      if (linuxLink && m && m.linux && m.linux.url) linuxLink.href = m.linux.url;
+    })
+    .catch(function () {});
+})();
+</script>
+
+<script>(function(){var h=document.querySelector("header");if(!h)return;function update(){document.documentElement.style.setProperty("--site-header-height",h.offsetHeight+"px")}update();if(window.ResizeObserver)new ResizeObserver(update).observe(h);else window.addEventListener("resize",update)})();</script>
+</body>
+</html>

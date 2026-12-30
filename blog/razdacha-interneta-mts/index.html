@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МТС ограничивает скорость раздачи интернета: почему и что делать — Meridian</title>
+<meta name="description" content="На безлимите МТС после ~30 ГБ раздачи скорость может упасть до 256 Кбит/с. Условия, как это выглядит и что делать.">
+<meta property="og:title" content="МТС ограничивает скорость раздачи интернета: почему и что делать">
+<meta property="og:description" content="На безлимите МТС после ~30 ГБ раздачи скорость может упасть до 256 Кбит/с. Условия, как это выглядит и что делать.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://meridianvpn.org/blog/razdacha-interneta-mts/">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<link rel="canonical" href="https://meridianvpn.org/blog/razdacha-interneta-mts/">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  .article-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .article-wrap h1 { font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.2; }
+  .article-lead { color: var(--text-dim); font-size: 17px; margin-bottom: 32px; }
+  .article-body h2 { font-size: 22px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+  .article-body p { margin-bottom: 16px; font-size: 16px; color: #d3d6e0; }
+  .article-body ul, .article-body ol { margin: 0 0 16px 22px; color: #d3d6e0; }
+  .article-body li { margin-bottom: 6px; }
+  .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .article-body strong { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--text-dim); }
+  .cta-box { margin-top: 48px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+  .cta-box p { margin-bottom: 14px; }
+  .ai-summary { margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: rgba(91,140,255,0.08); border: 1px solid rgba(91,140,255,0.25); }
+  .ai-summary p { margin: 0; font-size: 15px; color: #d3d6e0; }
+  .related-articles { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .related-articles h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .related-articles ul { margin: 0; padding: 0; list-style: none; }
+  .related-articles li { margin-bottom: 8px; }
+  .related-articles a { color: var(--accent); text-decoration: none; }
+  .related-articles a:hover { text-decoration: underline; }
+  .article-body h2 { scroll-margin-top: 80px; }
+  .article-body .tbl { overflow-x: auto; margin: 0 0 18px; }
+  .article-body table { width: 100%; border-collapse: collapse; font-size: 15px; color: #d3d6e0; }
+  .article-body th, .article-body td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .article-body th { color: var(--text); font-weight: 600; }
+  .article-body pre { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); overflow-x: auto; }
+  .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  .article-body p code, .article-body li code { padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,0.06); }
+  .article-body .sources { font-size: 13px; color: var(--text-dim); margin-top: 28px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "МТС ограничивает скорость раздачи интернета: почему и что делать", "description": "На безлимите МТС после ~30 ГБ раздачи скорость может упасть до 256 Кбит/с. Условия, как это выглядит и что делать.", "datePublished": "2026-10-10T23:00:00+03:00", "dateModified": "2026-10-10T23:00:00+03:00", "author": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "publisher": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://meridianvpn.org/blog/razdacha-interneta-mts/"}, "inLanguage": "ru"}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Meridian</a> / <a href="/blog/">Блог</a> / Раздача интернета на МТС</div>
+  <h1>Раздача интернета на МТС</h1>
+  <p class="article-lead">На безлимите МТС после ~30 ГБ раздачи скорость может упасть до 256 Кбит/с. Условия, как это выглядит и что делать.</p>
+    <div class="ai-summary"><p><strong>Коротко:</strong> На МТС раздача интернета бесплатная, но на безлимитных тарифах после примерно 30 ГБ розданного трафика в месяц скорость раздачи может снизиться до 256 Кбит/с, при этом сам телефон работает нормально. На пакетных тарифах раздача просто расходует пакет. Помогают экономия трафика на ноутбуке, TTL 65 вместе с VPN или отдельная SIM-карта для дома.</p></div>
+  <div class="article-body">
+<p>На МТС раздача бесплатная, но на безлимите есть порог: около 30 ГБ розданного трафика в месяц. После него скорость раздачи может упасть до 256 Кбит/с — и абоненты пишут, что падает практически всегда.</p>
+<h2>Какие сейчас условия</h2>
+<div class="tbl"><table><thead><tr><th>Тип тарифа</th><th>Что с раздачей</th></tr></thead><tbody><tr><td>С пакетом гигабайт</td><td>Расходует пакет, доплат нет</td></tr><tr><td>С оплатой за мегабайт</td><td>По той же цене, что и обычный трафик</td></tr><tr><td>Безлимитный (РИИЛ, RED и другие)</td><td>Бесплатно, но при «нетипично большом объёме» больше 30 ГБ или высокой нагрузке на сеть скорость может быть снижена до 256 Кбит/с</td></tr></tbody></table></div>
+<p>Отдельная услуга «Режим модема» больше не работает. Плату за раздачу операторы отменили в 2023–2024 годах по требованию ФАС, и вместо платы появились ограничения скорости.</p>
+<h2>Как это выглядит на практике</h2>
+<p>Абоненты описывают одно и то же: через 30 ГБ раздачи на ноутбук скорость падает до 256 Кбит/с, а сам телефон продолжает работать нормально. Поддержка ссылается на объёмы, «не характерные для использования в личных целях». В одном из случаев раздачу ограничили на 15 дней.</p>
+<p>256 Кбит/с — это примерно 30 КБ в секунду. На ноутбуке с такой скоростью едва открываются сайты, видеозвонки не работают.</p>
+<h2>Как МТС отличает раздачу от трафика телефона</h2>
+<p>По TTL пакетов и по содержимому трафика: обновления Windows, настольные браузеры, игровые сервисы. Подробно — в статье <a href="/blog/kak-operator-vidit-razdachu/">«Как оператор узнаёт, что вы раздаёте интернет»</a>.</p>
+<h2>Что можно сделать</h2>
+<ol><li><strong>Следить за объёмом.</strong> Если раздаёте редко, 30 ГБ в месяц хватит. Отключите на ноутбуке автообновления и синхронизацию облака — они съедают гигабайты незаметно. В Windows это параметр «Лимитное подключение» в свойствах сети.</li><li><strong>Скрыть раздачу.</strong> TTL 65 на получающем устройстве и VPN — пошагово в статье <a href="/blog/kak-obojti-ogranichenie-razdachi/">«Как обойти ограничение раздачи»</a>. Тогда трафик ноутбука выглядит как трафик самого телефона.</li><li><strong>Вторая SIM-карта для дома.</strong> Если раздача — ваш основной интернет дома, надёжнее взять отдельный тариф для роутера или модема. У МТС есть тариф «Для ноутбука» со 100 ГБ, в рамках которых раздача бесплатна.</li><li><strong>Докупить скорость</strong> через опции «+Интернет» и «Турбо-кнопки» — помогает на пакетных тарифах, если закончился пакет.</li></ol>
+<p>Условия зависят от региона и тарифа. Точные цифры для своего тарифа смотрите в приложении «Мой МТС», раздел условий тарифа.</p>
+<p class="sources"><em>Источники: <a href="https://media.mts.ru/internet/202684-rezhim-modema" target="_blank" rel="noopener">МТС Медиа, сентябрь 2026 — раздача на пакетных тарифах</a> · <a href="https://media.mts.ru/internet/196978-tarify-mts-dlya-mobilnogo-interneta" target="_blank" rel="noopener">МТС Медиа — тарифы с безлимитом</a> · <a href="https://www.rbc.ru/technology_and_media/09/09/2024/66daf8199a79475f082bd5cb" target="_blank" rel="noopener">РБК, 2024 — лимит 30 ГБ и 256 Кбит/с</a> · <a href="https://pikabu.ru/story/skryityie_ogranicheniya_ot_mts_platish_za_bezlimit_poluchaesh_kapelnitsu_13024180" target="_blank" rel="noopener">отзыв абонента, июль 2025</a></em></p>
+  </div>
+
+  <div class="related-articles">
+    <h3>Похожие материалы</h3>
+    <ul>
+      <li><a href="/blog/kak-obojti-ogranichenie-razdachi/">Как обойти ограничение раздачи интернета</a></li>
+      <li><a href="/blog/razdacha-interneta-bilajn/">Раздача интернета на Билайне</a></li>
+      <li><a href="/blog/mts-shape-tethering/">Почему МТС режет скорость раздачи интернета и как это обойти</a></li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <p><strong>Нужен не разовый обход, а стабильный доступ ко всему интернету?</strong> Получить настроенный VPN-доступ под ваше устройство можно прямо в Telegram — без ручной установки и танцев с конфигами.</p>
+    <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть бота и оформить доступ</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+<script src="/assets/utm.js" defer></script>
+</body>
+</html>

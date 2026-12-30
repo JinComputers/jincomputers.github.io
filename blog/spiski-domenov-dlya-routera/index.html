@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов — Meridian</title>
+<meta name="description" content="Почему для одних заблокированных сервисов достаточно прокси, а для других нужен полноценный VPN-туннель, и как это настроить на уровне роутера.">
+<meta property="og:title" content="Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов">
+<meta property="og:description" content="Почему для одних заблокированных сервисов достаточно прокси, а для других нужен полноценный VPN-туннель, и как это настроить на уровне роутера.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://meridianvpn.org/blog/spiski-domenov-dlya-routera/">
+<meta property="og:image" content="https://meridianvpn.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meridianvpn.org/assets/og-image.png">
+<link rel="canonical" href="https://meridianvpn.org/blog/spiski-domenov-dlya-routera/">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  .article-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .article-wrap h1 { font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.2; }
+  .article-lead { color: var(--text-dim); font-size: 17px; margin-bottom: 32px; }
+  .article-body h2 { font-size: 22px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+  .article-body p { margin-bottom: 16px; font-size: 16px; color: #d3d6e0; }
+  .article-body ul, .article-body ol { margin: 0 0 16px 22px; color: #d3d6e0; }
+  .article-body li { margin-bottom: 6px; }
+  .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .article-body strong { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--text-dim); }
+  .cta-box { margin-top: 48px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+  .cta-box p { margin-bottom: 14px; }
+  .ai-summary { margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: rgba(91,140,255,0.08); border: 1px solid rgba(91,140,255,0.25); }
+  .ai-summary p { margin: 0; font-size: 15px; color: #d3d6e0; }
+  .related-articles { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .related-articles h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .related-articles ul { margin: 0; padding: 0; list-style: none; }
+  .related-articles li { margin-bottom: 8px; }
+  .related-articles a { color: var(--accent); text-decoration: none; }
+  .related-articles a:hover { text-decoration: underline; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов", "description": "Почему для одних заблокированных сервисов достаточно прокси, а для других нужен полноценный VPN-туннель, и как это настроить на уровне роутера.", "datePublished": "2026-08-20T14:05:00+03:00", "dateModified": "2026-09-07T12:00:00+03:00", "author": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "publisher": {"@type": "Organization", "name": "Meridian", "url": "https://meridianvpn.org/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://meridianvpn.org/blog/spiski-domenov-dlya-routera/"}, "inLanguage": "ru"}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg>
+ Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Meridian</a> / <a href="/blog/">Блог</a> / Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов</div>
+  <h1>Раздельная маршрутизация трафика: разные схемы доступа для разных сервисов</h1>
+  <p class="article-lead">Почему для одних заблокированных сервисов достаточно прокси, а для других нужен полноценный VPN-туннель, и как это настроить на уровне роутера.</p>
+    <div class="ai-summary"><p><strong>Коротко:</strong> DNS-сервисы для обхода блокировок со временем сами попадают под блокировку, потому что их IP-адреса становятся видны и предсказуемы. Более устойчивая схема — маршрутизация на основе списков доменов и протокола, который нужен конкретному сервису, а не единая точка (один DNS-адрес), которую легко вычислить и заблокировать.</p></div>
+  <div class="article-body">
+    <p>Часть DNS-сервисов, которые раньше использовались для доступа к заблокированным ресурсам через прописывание сторонних DNS-адресов, со временем перестаёт работать — их прокси-серверы становятся видны и попадают под блокировку. Это ожидаемо: сами IP-адреса таких прокси были открыты, и рано или поздно их вычисляли. Отсюда следует более устойчивая схема — маршрутизация на основе списков доменов и типа протокола, который требуется конкретному сервису.</p>
+<h2>Два типа доступа — два списка доменов</h2>
+<p>Не все заблокированные сервисы одинаковы с точки зрения того, какой сетевой протокол им нужен. Поэтому имеет смысл разделить нужные домены на две категории:</p>
+<ol>
+<li><strong>Домены с обычным IPv4-подключением</strong> — для них достаточно обычного SOCKS5-прокси. Пример таких сервисов — облачные нейросети вроде Gemini, Claude, а также сервисы наподобие Canva.</li>
+<li><strong>Домены, которым нужен полноценный VPN-протокол</strong> — те, что заворачивают UDP- и QUIC-трафик и работают через IPv6. Сюда попадают, например, ChatGPT и зарубежные платёжные сервисы.</li>
+</ol>
+<p>Для обоих списков нужен сервер за рубежом, желательно в стране СНГ — это позволяет избежать возможной тарификации трафика как "зарубежного" на случай, если подобные ограничения по трафику появятся в будущем, даже если сейчас формальных различий на уровне провода нет. Лучше подстраховаться заранее, чем донастраивать схему в спешке.</p>
+<h2>Логика маршрутизации на роутере</h2>
+<p>Схема работает так: при обращении к сервису, которого нет ни в одном из списков (например, к обычным маркетплейсам), трафик идёт напрямую, без туннелирования. Если сервис заблокирован, но не требует специфичного протокола, применяется обход DPI через nfqws2 — это подходит, например, для торрентов, YouTube или Instagram.</p>
+<p>Если запрос идёт к домену из первого списка, трафик автоматически заворачивается через SOCKS5-прокси на зарубежном сервере. Если домен относится ко второму списку — трафик идёт через полноценный VPN-протокол (классика в этом сценарии — WireGuard, либо более современные протоколы вроде Amnezia) на этом же сервере.</p>
+<h2>Почему это важнее, чем кажется</h2>
+<p>Идея в том, что каждый сервис по отдельности нужно "убедить", что подключение идёт из подходящей страны — с правильным IP и характерным для легального пользователя поведением сети. Это похоже на то, как работают многие зарубежные сервисы: доступность и условия использования отличаются от страны к стране, и универсального решения "включил VPN — и всё заработало" зачастую уже недостаточно. Разделение по спискам доменов и протоколов позволяет получать быстрый прямой доступ там, где это возможно, и полноценное туннелирование только там, где оно действительно нужно — не жертвуя скоростью там, где в этом нет необходимости.</p>
+<p>Настроить такую схему с готовыми списками доменов под роутер можно, обратившись через Telegram-бота @jincomputers_bot.</p>
+  </div>
+
+  <div class="related-articles">
+    <h3>Похожие материалы</h3>
+    <ul>
+      <li><a href="/blog/router-gotovaya-nastroyka/">Готовая настройка роутера под обход блокировок: что входит в конфигурацию</a></li>
+      <li><a href="/blog/split-tunneling-once/">Раздельное туннелирование в VPN: настроить один раз и не отключать VPN совсем</a></li>
+      <li><a href="/blog/router-openwrt-choice/">Какой роутер выбрать для обхода блокировок: обзор моделей с OpenWrt</a></li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <p><strong>Нужен не разовый обход, а стабильный доступ ко всему интернету?</strong> Получить настроенный VPN-доступ под ваше устройство можно прямо в Telegram — без ручной установки и танцев с конфигами.</p>
+    <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть бота и оформить доступ</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+
+<script src="/assets/utm.js" defer></script>
+</body>
+</html>

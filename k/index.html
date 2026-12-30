@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Открыть ключ в приложении — Meridian</title>
+<meta name="description" content="Открыть ключ Meridian VPN в приложении.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  .article-body h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.2; }
+  .article-body h2 { font-size: 21px; margin: 34px 0 12px; letter-spacing: -0.01em; }
+  .article-body h3 { font-size: 17px; margin: 22px 0 8px; color: #d3d6e0; }
+  .article-body p { margin-bottom: 14px; font-size: 15px; color: #d3d6e0; line-height: 1.6; }
+  .article-body ul, .article-body ol { margin: 0 0 14px 22px; color: #d3d6e0; font-size: 15px; }
+  .article-body li { margin-bottom: 5px; }
+  .article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .article-body strong { color: var(--text); }
+  .article-body hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  .article-body table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+  .article-body th, .article-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); color: #d3d6e0; }
+  .article-body th { color: var(--text); font-weight: 600; }
+  .breadcrumb { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--text-dim); }
+</style>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4ad11b00f2f4edba20fe739954f377b"}'></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><a href="/" style="display:flex;align-items:center;gap:10px;"><svg style="display:block;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="34" height="34">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fb0ff"/>
+      <stop offset="100%" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="96" fill="#11141a" stroke="url(#g4)" stroke-width="3.5"/>
+  <line x1="24" y1="120" x2="216" y2="120" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="60" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <ellipse cx="120" cy="120" rx="28" ry="96" fill="none" stroke="#454e69" stroke-width="2.4" opacity="0.9"/>
+  <path d="M 120 24 A 96 96 0 0 1 120 216" fill="none" stroke="#5b8aff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="7" fill="#5b8aff"/>
+  <circle cx="120" cy="216" r="7" fill="#5b8aff"/>
+</svg> Meridian</a></div>
+    <nav class="nav-links">
+      <a href="/#how">Как это работает</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#pricing">Тарифы</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <a href="/en/privacy/" style="font-size:13px;color:var(--text-dim);margin-right:10px;">EN</a>
+      <a class="btn" href="https://t.me/jincomputers_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </div>
+</header>
+<main class="article-wrap article-body" style="text-align:center">
+  <h1>Открыть ключ в приложении</h1>
+  <p id="k-net" style="display:none">В ссылке нет ключа. Откройте её заново из бота: «Ваши ключи VPN» → «Открыть в приложении».</p>
+  <div id="k-est" style="display:none">
+    <p>Нажмите кнопку — откроется приложение Meridian с вашим ключом. Приложение спросит подтверждение.</p>
+    <p><a class="btn" id="k-otkryt" href="#">Открыть в приложении</a></p>
+    <p style="margin-top:22px">Не открылось? Сначала установите приложение:</p>
+    <p class="btnrow" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <a class="btn btn-ghost" href="https://github.com/JinComputers/meridian-android/releases/latest" rel="noopener">Android</a>
+      <a class="btn btn-ghost" href="https://testflight.apple.com/join/aMQHnFtz" rel="noopener">iPhone</a>
+      <a class="btn btn-ghost" href="https://github.com/JinComputers/meridian-windows/releases" rel="noopener">Windows</a>
+      <a class="btn btn-ghost" href="https://github.com/JinComputers/meridian-macos/releases" rel="noopener">macOS</a>
+    </p>
+    <p style="margin-top:22px">Или введите ключ вручную в поле «Уже есть ключ?»:</p>
+    <p><code id="k-kluch" style="user-select:all;word-break:break-all;font-size:16px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.3);display:inline-block"></code></p>
+    <p><button class="btn btn-ghost" id="k-kopir" type="button">Скопировать ключ</button></p>
+  </div>
+</main>
+<script>
+(function(){
+  var k = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+  if (!/^[A-Za-z0-9_\-+=\/.]{6,200}$/.test(k)) { document.getElementById('k-net').style.display = ''; return; }
+  document.getElementById('k-est').style.display = '';
+  var url = 'meridian://key/' + encodeURIComponent(k);
+  var a = document.getElementById('k-otkryt'); a.href = url;
+  document.getElementById('k-kluch').textContent = k;
+  document.getElementById('k-kopir').onclick = function(){
+    var b = this;
+    function gotovo(){ b.textContent = 'Скопировано'; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(k).then(gotovo, function(){}); }
+    else { var r = document.createRange(); r.selectNodeContents(document.getElementById('k-kluch')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); gotovo(); }
+  };
+  setTimeout(function(){ location.href = url; }, 300);
+})();
+</script>
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Meridian. Все права защищены.<div class="company-info">Jin Computers LLC<br>Address: 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA<br>Reg number 0008130644</div></div>
+    <div class="footer-links">
+      <a href="https://t.me/computers_club" target="_blank">Telegram-канал</a>
+      <a href="https://youtube.com/channel/UCGTKOeTQkc6kNkrcoh3CW8A" target="_blank">YouTube</a>
+      <a href="/blog/">Блог</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/#faq">Вопросы</a>
+    </div>
+    <div class="footer-req" style="margin-top:12px;font-size:12px;line-height:1.6;opacity:.7">Поддержка: <a href="mailto:support@meridianvpn.org">support@meridianvpn.org</a></div>
+  </div>
+</footer>
+<script src="/assets/utm.js" defer></script>
+<script>
+/* Прямое скачивание последнего релиза через статический /releases.json (без CGNAT 403 на api.github.com). */
+(function () {
+  fetch('/releases.json', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (m) {
+      var map = [
+        { repo: 'meridian-windows', info: m && m.windows },
+        { repo: 'meridian-macos',   info: m && m.macos },
+        { repo: 'meridian-android', info: m && m.android }
+      ];
+      map.forEach(function (item) {
+        if (!item.info || !item.info.url) return;
+        var as = document.querySelectorAll('a[href^="https://github.com/JinComputers/' + item.repo + '/releases"]');
+        for (var i = 0; i < as.length; i++) {
+          as[i].href = item.info.url;
+          as[i].setAttribute('rel', 'noopener');
+          as[i].removeAttribute('target');
+        }
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+
+</body>
+</html>
